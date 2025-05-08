@@ -3,13 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FIUP Tool v3.5 - 增强版</title>
+  <title>FIUP Tool v4.0 - 专业版</title>
   <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-  <!-- Prism.js for syntax highlighting -->
   <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
@@ -25,7 +24,6 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-csharp.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-go.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-rust.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
@@ -35,14 +33,24 @@
         extend: {
           colors: {
             gray: {
-              950: '#0a0a0f',
-              900: '#111118',
-              800: '#1a1a24',
-              700: '#2a2a38',
-              600: '#3a3a4a',
-              500: '#5a5a6a',
-              400: '#8a8a9a',
-              300: '#b0b0c0',
+              950: '#08090d',
+              900: '#0f1117',
+              800: '#181b24',
+              700: '#252a36',
+              600: '#363d4d',
+              500: '#505a6e',
+              400: '#7a849a',
+              300: '#a8b0c2',
+            },
+            accent: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
             }
           }
         }
@@ -50,61 +58,125 @@
     }
   </script>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    pre, code, .font-mono { font-family: 'SF Mono', 'Fira Code', 'JetBrains Mono', Consolas, monospace; }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    body { 
+      margin: 0; 
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #08090d;
+    }
+    pre, code, .font-mono { font-family: 'JetBrains Mono', 'SF Mono', Consolas, monospace; }
+    
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #3a3a4a; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #5a5a6a; }
+    ::-webkit-scrollbar-thumb { background: #363d4d; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #505a6e; }
+    
     textarea.edit-area { tab-size: 2; }
-    .drag-over { background: rgba(139, 92, 246, 0.2) !important; border-color: rgba(139, 92, 246, 0.5) !important; }
+    
+    .drag-over { background: rgba(14, 165, 233, 0.15) !important; border-color: rgba(14, 165, 233, 0.5) !important; }
     .dragging { opacity: 0.5; }
-    .drag-handle { cursor: grab; }
-    .drag-handle:active { cursor: grabbing; }
-    .dep-line { stroke: #6366f1; stroke-width: 2; fill: none; }
-    .dep-arrow { fill: #6366f1; }
-    /* Prism overrides for dark theme */
+    
     pre[class*="language-"], code[class*="language-"] {
       background: transparent !important;
       text-shadow: none !important;
-      font-size: 0.875rem !important;
+      font-size: 0.8125rem !important;
     }
-    .token.comment { color: #6a737d !important; }
-    .token.keyword { color: #ff79c6 !important; }
-    .token.string { color: #a5d6ff !important; }
-    .token.function { color: #d2a8ff !important; }
-    .token.number { color: #79c0ff !important; }
-    .token.operator { color: #ff7b72 !important; }
-    .token.class-name { color: #ffa657 !important; }
-    /* Inline diff highlights */
-    .diff-char-add { background: rgba(46, 160, 67, 0.4); border-radius: 2px; }
-    .diff-char-del { background: rgba(248, 81, 73, 0.4); border-radius: 2px; text-decoration: line-through; }
-    .diff-word-add { background: rgba(46, 160, 67, 0.3); padding: 1px 2px; border-radius: 3px; }
-    .diff-word-del { background: rgba(248, 81, 73, 0.3); padding: 1px 2px; border-radius: 3px; text-decoration: line-through; }
-    /* Shortcut hints */
+    .token.comment { color: #6b7280 !important; }
+    .token.keyword { color: #f472b6 !important; }
+    .token.string { color: #86efac !important; }
+    .token.function { color: #c4b5fd !important; }
+    .token.number { color: #fcd34d !important; }
+    .token.operator { color: #fb923c !important; }
+    .token.class-name { color: #67e8f9 !important; }
+    
+    .diff-word-add { background: rgba(34, 197, 94, 0.3); padding: 1px 3px; border-radius: 2px; }
+    .diff-word-del { background: rgba(239, 68, 68, 0.3); padding: 1px 3px; border-radius: 2px; text-decoration: line-through; }
+    
     .kbd { 
       display: inline-block;
-      padding: 2px 6px;
-      font-size: 11px;
-      font-family: monospace;
-      background: #2a2a38;
-      border: 1px solid #3a3a4a;
-      border-radius: 4px;
-      box-shadow: 0 1px 0 #3a3a4a;
+      padding: 2px 5px;
+      font-size: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      background: #252a36;
+      border: 1px solid #363d4d;
+      border-radius: 3px;
+      box-shadow: 0 1px 0 #363d4d;
     }
-    /* Template dropdown */
-    .template-dropdown {
-      animation: slideDown 0.15s ease-out;
+    
+    .glow-border {
+      position: relative;
     }
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-8px); }
-      to { opacity: 1; transform: translateY(0); }
+    .glow-border::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      background: linear-gradient(135deg, #0ea5e9, #8b5cf6, #ec4899);
+      border-radius: inherit;
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.3s;
     }
-    /* Suggestion highlight */
-    .suggestion-match { color: #ffa657; font-weight: 600; }
-    /* Active patch highlight */
-    .patch-active { box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.5); }
+    .glow-border:hover::before { opacity: 1; }
+    
+    .glass {
+      background: rgba(15, 17, 23, 0.8);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    
+    .conflict-pulse {
+      animation: conflictPulse 2s ease-in-out infinite;
+    }
+    @keyframes conflictPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+    }
+    
+    .slider-track {
+      background: linear-gradient(90deg, #0ea5e9 0%, #8b5cf6 50%, #ec4899 100%);
+    }
+    
+    input[type="range"] {
+      -webkit-appearance: none;
+      background: transparent;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 4px;
+      background: #252a36;
+      border-radius: 2px;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 16px;
+      height: 16px;
+      background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+      border-radius: 50%;
+      margin-top: -6px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(14, 165, 233, 0.4);
+    }
+    
+    .modal-backdrop {
+      animation: fadeIn 0.15s ease-out;
+    }
+    .modal-content {
+      animation: slideUp 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    
+    .feature-badge {
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(139, 92, 246, 0.2));
+      border: 1px solid rgba(14, 165, 233, 0.3);
+    }
   </style>
 </head>
 <body>
@@ -120,14 +192,15 @@
       Upload: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>,
       FileText: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>,
       FilePlus: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>,
+      FileDiff: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M12 18v-6"/><path d="M9 15h6"/><path d="M9 9h1"/><path d="M14 9h1"/></svg>,
       Folder: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>,
       Archive: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>,
       Play: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>,
       Eye: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>,
-      EyeOff: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>,
       CheckCircle: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>,
       XCircle: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>,
       AlertTriangle: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>,
+      AlertOctagon: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>,
       Copy: () => <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>,
       Trash2: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>,
       ChevronDown: () => <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"/></svg>,
@@ -147,7 +220,6 @@
       GripVertical: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg>,
       Undo: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>,
       Redo: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>,
-      GitBranch: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>,
       Network: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><line x1="12" y1="12" x2="12" y2="8"/></svg>,
       ArrowUp: () => <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>,
       ArrowDown: () => <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>,
@@ -156,6 +228,15 @@
       Wand: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 4V2"/><path d="M15 16v-2"/><path d="M8 9h2"/><path d="M20 9h2"/><path d="M17.8 11.8 19 13"/><path d="M15 9h0"/><path d="M17.8 6.2 19 5"/><path d="m3 21 9-9"/><path d="M12.2 6.2 11 5"/></svg>,
       Search: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>,
       Plus: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>,
+      GitMerge: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 0 0 9 9"/></svg>,
+      GitCompare: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7"/><path d="M11 18H8a2 2 0 0 1-2-2V9"/></svg>,
+      Regex: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 3v10"/><path d="m12.67 5.5 8.66 5"/><path d="m12.67 10.5 8.66-5"/><path d="M9 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2z"/></svg>,
+      Filter: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>,
+      Sliders: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>,
+      Pause: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>,
+      SkipForward: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/></svg>,
+      Shield: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>,
+      Link: () => <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>,
     };
 
     // ============================================================================
@@ -166,14 +247,10 @@
       const ext = fileName.split('.').pop()?.toLowerCase();
       const langMap = {
         'js': 'javascript', 'jsx': 'jsx', 'ts': 'typescript', 'tsx': 'tsx',
-        'py': 'python', 'rb': 'ruby', 'java': 'java', 'kt': 'kotlin',
-        'c': 'c', 'cpp': 'cpp', 'cc': 'cpp', 'h': 'c', 'hpp': 'cpp',
-        'cs': 'csharp', 'go': 'go', 'rs': 'rust', 'swift': 'swift',
-        'css': 'css', 'scss': 'scss', 'less': 'less', 'html': 'html',
-        'xml': 'xml', 'json': 'json', 'yaml': 'yaml', 'yml': 'yaml',
-        'md': 'markdown', 'sql': 'sql', 'sh': 'bash', 'bash': 'bash',
-        'zsh': 'bash', 'fish': 'bash', 'ps1': 'powershell',
-        'php': 'php', 'vue': 'vue', 'svelte': 'svelte',
+        'py': 'python', 'java': 'java', 'c': 'c', 'cpp': 'cpp', 'h': 'c',
+        'go': 'go', 'rs': 'rust', 'css': 'css', 'html': 'html',
+        'json': 'json', 'yaml': 'yaml', 'yml': 'yaml', 'md': 'markdown',
+        'sql': 'sql', 'sh': 'bash', 'bash': 'bash',
       };
       return langMap[ext] || 'text';
     };
@@ -188,263 +265,59 @@
       return code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     };
 
-    // Syntax highlighted code block component
     const SyntaxHighlightedCode = ({ code, language, className = '' }) => {
       const highlighted = useMemo(() => highlightCode(code, language), [code, language]);
       return (
-        <pre className={`bg-black/30 rounded-lg p-3 text-sm overflow-x-auto font-mono whitespace-pre ${className}`}>
+        <pre className={`bg-gray-900/60 rounded-lg p-3 text-sm overflow-x-auto font-mono whitespace-pre ${className}`}>
           <code dangerouslySetInnerHTML={{ __html: highlighted }} />
         </pre>
       );
     };
 
     // ============================================================================
-    // Inline Diff Algorithm (Character/Word Level)
+    // LCS-based Diff Algorithm
     // ============================================================================
-    const computeInlineDiff = (oldStr, newStr) => {
-      // Simple word-level diff
-      const oldWords = oldStr.split(/(\s+)/);
-      const newWords = newStr.split(/(\s+)/);
-      
-      const result = { oldParts: [], newParts: [] };
-      
-      // LCS-based diff for words
-      const lcs = [];
-      for (let i = 0; i <= oldWords.length; i++) {
-        lcs[i] = [];
-        for (let j = 0; j <= newWords.length; j++) {
-          if (i === 0 || j === 0) lcs[i][j] = 0;
-          else if (oldWords[i-1] === newWords[j-1]) lcs[i][j] = lcs[i-1][j-1] + 1;
-          else lcs[i][j] = Math.max(lcs[i-1][j], lcs[i][j-1]);
+    const computeLCS = (a, b) => {
+      const m = a.length, n = b.length;
+      const dp = Array(m + 1).fill(null).map(() => Array(n + 1).fill(0));
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          dp[i][j] = a[i-1] === b[j-1] ? dp[i-1][j-1] + 1 : Math.max(dp[i-1][j], dp[i][j-1]);
         }
       }
+      return dp;
+    };
+
+    const backtrackLCS = (dp, a, b, i, j) => {
+      if (i === 0 || j === 0) return [];
+      if (a[i-1] === b[j-1]) return [...backtrackLCS(dp, a, b, i-1, j-1), { type: 'same', aIdx: i-1, bIdx: j-1 }];
+      return dp[i-1][j] > dp[i][j-1] ? backtrackLCS(dp, a, b, i-1, j) : backtrackLCS(dp, a, b, i, j-1);
+    };
+
+    const computeDiff = (oldLines, newLines) => {
+      const dp = computeLCS(oldLines, newLines);
+      const lcs = backtrackLCS(dp, oldLines, newLines, oldLines.length, newLines.length);
       
-      // Backtrack
-      let i = oldWords.length, j = newWords.length;
-      const oldResult = [], newResult = [];
+      const result = [];
+      let ai = 0, bi = 0, li = 0;
       
-      while (i > 0 || j > 0) {
-        if (i > 0 && j > 0 && oldWords[i-1] === newWords[j-1]) {
-          oldResult.unshift({ text: oldWords[i-1], type: 'same' });
-          newResult.unshift({ text: newWords[j-1], type: 'same' });
-          i--; j--;
-        } else if (j > 0 && (i === 0 || lcs[i][j-1] >= lcs[i-1][j])) {
-          newResult.unshift({ text: newWords[j-1], type: 'add' });
-          j--;
-        } else if (i > 0) {
-          oldResult.unshift({ text: oldWords[i-1], type: 'del' });
-          i--;
+      while (ai < oldLines.length || bi < newLines.length) {
+        if (li < lcs.length && lcs[li].aIdx === ai && lcs[li].bIdx === bi) {
+          result.push({ type: 'same', content: oldLines[ai], oldLine: ai + 1, newLine: bi + 1 });
+          ai++; bi++; li++;
+        } else if (ai < oldLines.length && (li >= lcs.length || lcs[li].aIdx !== ai)) {
+          result.push({ type: 'del', content: oldLines[ai], oldLine: ai + 1 });
+          ai++;
+        } else if (bi < newLines.length) {
+          result.push({ type: 'add', content: newLines[bi], newLine: bi + 1 });
+          bi++;
         }
       }
-      
-      return { oldParts: oldResult, newParts: newResult };
-    };
-
-    // Render inline diff HTML
-    const renderInlineDiff = (parts, type) => {
-      return parts.map((part, idx) => {
-        if (part.type === 'same') return part.text;
-        const cls = part.type === 'add' ? 'diff-word-add' : 'diff-word-del';
-        return `<span class="${cls}">${part.text.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`;
-      }).join('');
+      return result;
     };
 
     // ============================================================================
-    // Smart Anchor Suggestion (Similarity Algorithm)
-    // ============================================================================
-    const levenshteinDistance = (a, b) => {
-      const matrix = [];
-      for (let i = 0; i <= b.length; i++) matrix[i] = [i];
-      for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
-      for (let i = 1; i <= b.length; i++) {
-        for (let j = 1; j <= a.length; j++) {
-          if (b[i-1] === a[j-1]) matrix[i][j] = matrix[i-1][j-1];
-          else matrix[i][j] = Math.min(matrix[i-1][j-1] + 1, matrix[i][j-1] + 1, matrix[i-1][j] + 1);
-        }
-      }
-      return matrix[b.length][a.length];
-    };
-
-    const similarity = (a, b) => {
-      if (!a || !b) return 0;
-      const maxLen = Math.max(a.length, b.length);
-      if (maxLen === 0) return 1;
-      return (maxLen - levenshteinDistance(a, b)) / maxLen;
-    };
-
-    const findSmartSuggestions = (content, anchor, maxResults = 5) => {
-      if (!content || !anchor) return [];
-      
-      const anchorLines = anchor.split('\n');
-      const anchorFirstLine = anchorLines[0]?.trim() || '';
-      const anchorNormalized = anchor.replace(/\s+/g, ' ').trim();
-      const contentLines = content.split('\n');
-      
-      const candidates = [];
-      
-      // Sliding window approach
-      for (let i = 0; i < contentLines.length; i++) {
-        const windowSize = anchorLines.length;
-        const windowEnd = Math.min(i + windowSize, contentLines.length);
-        const windowContent = contentLines.slice(i, windowEnd).join('\n');
-        const windowNormalized = windowContent.replace(/\s+/g, ' ').trim();
-        
-        // Calculate similarity score
-        const sim = similarity(anchorNormalized, windowNormalized);
-        
-        // Also check first line similarity
-        const firstLineSim = similarity(anchorFirstLine, contentLines[i]?.trim() || '');
-        
-        // Combined score
-        const score = sim * 0.7 + firstLineSim * 0.3;
-        
-        if (score > 0.3) {
-          candidates.push({
-            line: i + 1,
-            preview: windowContent,
-            score,
-            similarity: Math.round(sim * 100),
-            matchedParts: findMatchedParts(anchorFirstLine, contentLines[i] || '')
-          });
-        }
-      }
-      
-      // Sort by score and dedupe
-      return candidates
-        .sort((a, b) => b.score - a.score)
-        .filter((c, idx, arr) => idx === 0 || Math.abs(c.line - arr[idx-1].line) > anchorLines.length)
-        .slice(0, maxResults);
-    };
-
-    const findMatchedParts = (anchor, content) => {
-      // Find common substrings for highlighting
-      const words = anchor.toLowerCase().split(/\s+/).filter(w => w.length > 2);
-      const matches = [];
-      words.forEach(word => {
-        const idx = content.toLowerCase().indexOf(word);
-        if (idx !== -1) matches.push({ start: idx, end: idx + word.length });
-      });
-      return matches;
-    };
-
-    // ============================================================================
-    // Patch Templates
-    // ============================================================================
-    const PATCH_TEMPLATES = [
-      {
-        id: 'add-import-python',
-        name: '添加 Python Import',
-        icon: '🐍',
-        operation: 'INSERT_BEFORE',
-        description: '在文件开头添加 import 语句',
-        template: {
-          anchor: 'import ',
-          content: 'import new_module\n'
-        }
-      },
-      {
-        id: 'add-import-js',
-        name: '添加 JS/TS Import',
-        icon: '📦',
-        operation: 'INSERT_BEFORE',
-        description: '在文件开头添加 import 语句',
-        template: {
-          anchor: "import ",
-          content: "import { something } from 'module';\n"
-        }
-      },
-      {
-        id: 'add-method',
-        name: '添加类方法',
-        icon: '🔧',
-        operation: 'INSERT_AFTER',
-        description: '在现有方法后添加新方法',
-        template: {
-          anchor: '    def existing_method(self):\n        pass',
-          content: '\n    def new_method(self):\n        """New method description."""\n        pass'
-        }
-      },
-      {
-        id: 'add-function',
-        name: '添加函数',
-        icon: '⚡',
-        operation: 'INSERT_AFTER',
-        description: '在现有函数后添加新函数',
-        template: {
-          anchor: 'def existing_function():\n    pass',
-          content: '\n\ndef new_function():\n    """New function description."""\n    pass'
-        }
-      },
-      {
-        id: 'replace-function',
-        name: '替换函数实现',
-        icon: '🔄',
-        operation: 'REPLACE',
-        description: '替换整个函数实现',
-        template: {
-          anchor: 'def old_function():\n    # old implementation\n    pass',
-          content: 'def old_function():\n    # new implementation\n    return True'
-        }
-      },
-      {
-        id: 'add-decorator',
-        name: '添加装饰器',
-        icon: '🎀',
-        operation: 'INSERT_BEFORE',
-        description: '在函数/方法前添加装饰器',
-        template: {
-          anchor: 'def some_function',
-          content: '@decorator\n'
-        }
-      },
-      {
-        id: 'add-comment',
-        name: '添加注释块',
-        icon: '💬',
-        operation: 'INSERT_BEFORE',
-        description: '在代码前添加注释',
-        template: {
-          anchor: 'code_line',
-          content: '# TODO: Description\n# Additional notes\n'
-        }
-      },
-      {
-        id: 'delete-function',
-        name: '删除函数',
-        icon: '🗑️',
-        operation: 'DELETE',
-        description: '删除整个函数',
-        template: {
-          anchor: 'def deprecated_function():\n    pass',
-          content: ''
-        }
-      },
-      {
-        id: 'create-file',
-        name: '创建新文件',
-        icon: '📄',
-        operation: 'CREATE',
-        description: '创建一个新的代码文件',
-        template: {
-          anchor: '',
-          content: '"""Module description."""\n\n\nclass NewClass:\n    """Class description."""\n    \n    def __init__(self):\n        pass'
-        }
-      },
-      {
-        id: 'add-config',
-        name: '添加配置项',
-        icon: '⚙️',
-        operation: 'INSERT_AFTER',
-        description: '在配置文件中添加新配置',
-        template: {
-          anchor: '# Configuration',
-          content: '\nNEW_CONFIG = "value"'
-        }
-      }
-    ];
-
-    // ============================================================================
-    // FIUP Parser
+    // FIUP Parser & Generator
     // ============================================================================
     const parseFIUP = (text) => {
       let content = text;
@@ -469,10 +342,18 @@
         const opMatch = inner.match(/\[OP\]:\s*(REPLACE|INSERT_AFTER|INSERT_BEFORE|DELETE|CREATE)(?:\n|$)/i);
         const operation = opMatch ? opMatch[1].toUpperCase() : '';
         
+        // Check for regex flag
+        const regexMatch = inner.match(/\[REGEX\]:\s*(true|false)(?:\n|$)/i);
+        const useRegex = regexMatch ? regexMatch[1].toLowerCase() === 'true' : false;
+        
+        // Check for condition
+        const conditionMatch = inner.match(/\[CONDITION\]:\s*(.+?)(?:\n|$)/);
+        const condition = conditionMatch ? conditionMatch[1].trim() : '';
+        
         let anchor = '';
         let contentText = '';
         
-        const anchorMatch = inner.match(/\[ANCHOR\]\s*\n([\s\S]*?)(?=\[CONTENT\]|$)/);
+        const anchorMatch = inner.match(/\[ANCHOR\]\s*\n([\s\S]*?)(?=\[CONTENT\]|\[REGEX\]|\[CONDITION\]|$)/);
         if (anchorMatch) anchor = anchorMatch[1].replace(/\n$/, '');
         
         const contentMatch = inner.match(/\[CONTENT\]\s*\n([\s\S]*?)$/);
@@ -485,7 +366,10 @@
           anchor,
           content: contentText,
           raw: block,
-          selectedMatchIndex: null
+          selectedMatchIndex: null,
+          useRegex,
+          condition,
+          enabled: true
         });
       }
       
@@ -493,68 +377,363 @@
     };
 
     const generateRaw = (patch) => {
+      let raw = `<<<FIUP>>>\n[FILE]: ${patch.file}\n[OP]: ${patch.operation}`;
+      
+      if (patch.useRegex) raw += `\n[REGEX]: true`;
+      if (patch.condition) raw += `\n[CONDITION]: ${patch.condition}`;
+      
       if (patch.operation === 'CREATE') {
-        return `<<<FIUP>>>\n[FILE]: ${patch.file}\n[OP]: ${patch.operation}\n[CONTENT]\n${patch.content}\n<<<END>>>`;
-      }
-      let raw = `<<<FIUP>>>\n[FILE]: ${patch.file}\n[OP]: ${patch.operation}\n[ANCHOR]\n${patch.anchor}`;
-      if (patch.operation !== 'DELETE') {
         raw += `\n[CONTENT]\n${patch.content}`;
+      } else {
+        raw += `\n[ANCHOR]\n${patch.anchor}`;
+        if (patch.operation !== 'DELETE') {
+          raw += `\n[CONTENT]\n${patch.content}`;
+        }
       }
       return raw + `\n<<<END>>>`;
     };
 
     // ============================================================================
-    // Matching Functions
+    // Reverse FIUP Generation (Diff to Patches)
     // ============================================================================
-    const normalizeWhitespace = (text) => {
-      return text.split('\n').map(line => line.trimEnd()).join('\n').replace(/[ \t]+/g, ' ');
-    };
-
-    const findAllMatches = (content, anchor, fuzzyMatch = false) => {
-      const normalizedContent = content.replace(/\r\n/g, '\n');
-      const normalizedAnchor = anchor.replace(/\r\n/g, '\n');
+    const generateFIUPFromDiff = (oldContent, newContent, fileName) => {
+      const oldLines = oldContent.split('\n');
+      const newLines = newContent.split('\n');
+      const diff = computeDiff(oldLines, newLines);
       
-      let searchContent = normalizedContent;
-      let searchAnchor = normalizedAnchor;
+      const patches = [];
+      let i = 0;
       
-      if (fuzzyMatch) {
-        searchContent = normalizeWhitespace(normalizedContent);
-        searchAnchor = normalizeWhitespace(normalizedAnchor);
-      }
-      
-      const matches = [];
-      let pos = 0;
-      
-      while ((pos = searchContent.indexOf(searchAnchor, pos)) !== -1) {
-        const beforeText = normalizedContent.substring(0, pos);
-        const line = beforeText.split('\n').length;
-        const contentLines = normalizedContent.split('\n');
-        const startLine = Math.max(0, line - 2);
-        const endLine = Math.min(contentLines.length, line + normalizedAnchor.split('\n').length + 1);
-        const preview = contentLines.slice(startLine, endLine).join('\n');
+      while (i < diff.length) {
+        const item = diff[i];
         
-        matches.push({ position: pos, line, preview, startLine: startLine + 1, endLine });
-        pos += 1;
-      }
-      
-      return matches;
-    };
-
-    const findSimilarContent = (content, anchor, maxResults = 5) => {
-      const anchorLines = anchor.split('\n').filter(l => l.trim());
-      if (anchorLines.length === 0) return [];
-      
-      const firstLine = anchorLines[0].trim();
-      const contentLines = content.split('\n');
-      const matches = [];
-      
-      for (let i = 0; i < contentLines.length; i++) {
-        if (contentLines[i].trim() === firstLine) {
-          matches.push({ line: i + 1, preview: contentLines.slice(i, i + anchorLines.length).join('\n') });
+        if (item.type === 'same') {
+          i++;
+          continue;
+        }
+        
+        // Find contiguous change block
+        const changeStart = i;
+        const delLines = [];
+        const addLines = [];
+        
+        while (i < diff.length && diff[i].type !== 'same') {
+          if (diff[i].type === 'del') delLines.push(diff[i].content);
+          if (diff[i].type === 'add') addLines.push(diff[i].content);
+          i++;
+        }
+        
+        // Build anchor from context (3 lines before if available)
+        let anchorLines = [];
+        let contextStart = changeStart - 1;
+        let contextCount = 0;
+        
+        while (contextStart >= 0 && contextCount < 3) {
+          if (diff[contextStart].type === 'same') {
+            anchorLines.unshift(diff[contextStart].content);
+            contextCount++;
+          }
+          contextStart--;
+        }
+        
+        if (delLines.length > 0 && addLines.length > 0) {
+          // REPLACE
+          patches.push({
+            id: crypto.randomUUID(),
+            file: fileName,
+            operation: 'REPLACE',
+            anchor: delLines.join('\n'),
+            content: addLines.join('\n'),
+            raw: '',
+            selectedMatchIndex: null,
+            useRegex: false,
+            condition: '',
+            enabled: true
+          });
+        } else if (delLines.length > 0) {
+          // DELETE
+          patches.push({
+            id: crypto.randomUUID(),
+            file: fileName,
+            operation: 'DELETE',
+            anchor: delLines.join('\n'),
+            content: '',
+            raw: '',
+            selectedMatchIndex: null,
+            useRegex: false,
+            condition: '',
+            enabled: true
+          });
+        } else if (addLines.length > 0 && anchorLines.length > 0) {
+          // INSERT_AFTER
+          patches.push({
+            id: crypto.randomUUID(),
+            file: fileName,
+            operation: 'INSERT_AFTER',
+            anchor: anchorLines.join('\n'),
+            content: addLines.join('\n'),
+            raw: '',
+            selectedMatchIndex: null,
+            useRegex: false,
+            condition: '',
+            enabled: true
+          });
         }
       }
       
-      return matches.slice(0, maxResults);
+      // Generate raw for each patch
+      patches.forEach(p => { p.raw = generateRaw(p); });
+      
+      return patches;
+    };
+
+    // ============================================================================
+    // Conflict Detection
+    // ============================================================================
+    const detectConflicts = (patches, files, fuzzyMatch) => {
+      const conflicts = [];
+      const filePatches = {};
+      
+      // Group patches by file
+      patches.forEach((patch, index) => {
+        if (!filePatches[patch.file]) filePatches[patch.file] = [];
+        filePatches[patch.file].push({ patch, index });
+      });
+      
+      // For each file, detect overlapping regions
+      Object.entries(filePatches).forEach(([fileName, patchList]) => {
+        if (patchList.length < 2) return;
+        
+        const content = files[fileName] || '';
+        if (!content && patchList[0].patch.operation !== 'CREATE') return;
+        
+        // Calculate modification ranges
+        const ranges = patchList.map(({ patch, index }) => {
+          if (patch.operation === 'CREATE') return { index, start: 0, end: 0, patch };
+          
+          const pos = findAnchorPosition(content, patch.anchor, patch.useRegex, fuzzyMatch);
+          if (pos === -1) return null;
+          
+          const beforeLines = content.substring(0, pos).split('\n').length;
+          const anchorLines = patch.anchor.split('\n').length;
+          
+          return {
+            index,
+            start: beforeLines,
+            end: beforeLines + anchorLines - 1,
+            patch
+          };
+        }).filter(Boolean);
+        
+        // Check for overlaps
+        for (let i = 0; i < ranges.length; i++) {
+          for (let j = i + 1; j < ranges.length; j++) {
+            const a = ranges[i];
+            const b = ranges[j];
+            
+            if (a.start <= b.end && b.start <= a.end) {
+              conflicts.push({
+                file: fileName,
+                patches: [a.index, b.index],
+                lines: [Math.max(a.start, b.start), Math.min(a.end, b.end)],
+                severity: a.patch.operation === 'DELETE' || b.patch.operation === 'DELETE' ? 'high' : 'medium'
+              });
+            }
+          }
+        }
+      });
+      
+      return conflicts;
+    };
+
+    const findAnchorPosition = (content, anchor, useRegex, fuzzyMatch) => {
+      if (useRegex) {
+        try {
+          const regex = new RegExp(anchor, 'm');
+          const match = content.match(regex);
+          return match ? match.index : -1;
+        } catch (e) {
+          return -1;
+        }
+      }
+      
+      let searchContent = content;
+      let searchAnchor = anchor;
+      
+      if (fuzzyMatch) {
+        searchContent = content.replace(/[ \t]+/g, ' ').split('\n').map(l => l.trim()).join('\n');
+        searchAnchor = anchor.replace(/[ \t]+/g, ' ').split('\n').map(l => l.trim()).join('\n');
+      }
+      
+      return searchContent.indexOf(searchAnchor);
+    };
+
+    // ============================================================================
+    // Patch Merging
+    // ============================================================================
+    const canMergePatches = (p1, p2) => {
+      if (p1.file !== p2.file) return false;
+      if (p1.operation === 'CREATE' || p2.operation === 'CREATE') return false;
+      if (p1.operation === 'DELETE' && p2.operation === 'DELETE') return true;
+      if (p1.operation === 'REPLACE' && p2.operation === 'REPLACE') return true;
+      if (p1.operation === 'INSERT_AFTER' && p2.operation === 'INSERT_AFTER') return true;
+      return false;
+    };
+
+    const mergePatches = (patches) => {
+      if (patches.length < 2) return patches;
+      
+      const merged = [];
+      let current = { ...patches[0] };
+      
+      for (let i = 1; i < patches.length; i++) {
+        const next = patches[i];
+        
+        if (canMergePatches(current, next) && current.file === next.file) {
+          // Try to merge consecutive patches
+          if (current.operation === 'REPLACE' && next.operation === 'REPLACE') {
+            // Check if next anchor is in current content
+            if (current.content.includes(next.anchor)) {
+              current.content = current.content.replace(next.anchor, next.content);
+              current.raw = generateRaw(current);
+              continue;
+            }
+          }
+          
+          if (current.operation === 'INSERT_AFTER' && next.operation === 'INSERT_AFTER') {
+            // Check if anchors are consecutive
+            if (current.content.endsWith(next.anchor) || next.anchor === current.content.split('\n').slice(-3).join('\n')) {
+              current.content = current.content + '\n' + next.content;
+              current.raw = generateRaw(current);
+              continue;
+            }
+          }
+          
+          if (current.operation === 'DELETE' && next.operation === 'DELETE') {
+            // Try to merge delete anchors if consecutive
+            current.anchor = current.anchor + '\n' + next.anchor;
+            current.raw = generateRaw(current);
+            continue;
+          }
+        }
+        
+        merged.push(current);
+        current = { ...next };
+      }
+      
+      merged.push(current);
+      return merged;
+    };
+
+    // ============================================================================
+    // Condition Evaluation
+    // ============================================================================
+    const evaluateCondition = (content, condition) => {
+      if (!condition) return true;
+      
+      // Simple condition syntax: 
+      // "contains: text" - check if content contains text
+      // "not_contains: text" - check if content doesn't contain text
+      // "regex: pattern" - check if regex matches
+      // "line_count > N" - check line count
+      
+      const containsMatch = condition.match(/^contains:\s*(.+)$/i);
+      if (containsMatch) {
+        return content.includes(containsMatch[1]);
+      }
+      
+      const notContainsMatch = condition.match(/^not_contains:\s*(.+)$/i);
+      if (notContainsMatch) {
+        return !content.includes(notContainsMatch[1]);
+      }
+      
+      const regexMatch = condition.match(/^regex:\s*(.+)$/i);
+      if (regexMatch) {
+        try {
+          return new RegExp(regexMatch[1]).test(content);
+        } catch (e) {
+          return false;
+        }
+      }
+      
+      const lineCountMatch = condition.match(/^line_count\s*(>|<|>=|<=|==)\s*(\d+)$/i);
+      if (lineCountMatch) {
+        const op = lineCountMatch[1];
+        const num = parseInt(lineCountMatch[2]);
+        const lineCount = content.split('\n').length;
+        switch (op) {
+          case '>': return lineCount > num;
+          case '<': return lineCount < num;
+          case '>=': return lineCount >= num;
+          case '<=': return lineCount <= num;
+          case '==': return lineCount === num;
+        }
+      }
+      
+      // Default: treat as "contains"
+      return content.includes(condition);
+    };
+
+    // ============================================================================
+    // Apply Simulation with Regex & Conditions
+    // ============================================================================
+    const findAllMatches = (content, anchor, useRegex, fuzzyMatch) => {
+      const normalizedContent = content.replace(/\r\n/g, '\n');
+      let matches = [];
+      
+      if (useRegex) {
+        try {
+          const regex = new RegExp(anchor, 'gm');
+          let match;
+          while ((match = regex.exec(normalizedContent)) !== null) {
+            const beforeText = normalizedContent.substring(0, match.index);
+            const line = beforeText.split('\n').length;
+            const lines = normalizedContent.split('\n');
+            const startLine = Math.max(0, line - 2);
+            const endLine = Math.min(lines.length, line + match[0].split('\n').length + 1);
+            
+            matches.push({
+              position: match.index,
+              line,
+              preview: lines.slice(startLine, endLine).join('\n'),
+              matchedText: match[0],
+              startLine: startLine + 1,
+              endLine
+            });
+          }
+        } catch (e) {
+          return [];
+        }
+      } else {
+        let searchContent = normalizedContent;
+        let searchAnchor = anchor.replace(/\r\n/g, '\n');
+        
+        if (fuzzyMatch) {
+          searchContent = normalizedContent.split('\n').map(l => l.trimEnd()).join('\n').replace(/[ \t]+/g, ' ');
+          searchAnchor = searchAnchor.split('\n').map(l => l.trimEnd()).join('\n').replace(/[ \t]+/g, ' ');
+        }
+        
+        let pos = 0;
+        while ((pos = searchContent.indexOf(searchAnchor, pos)) !== -1) {
+          const beforeText = normalizedContent.substring(0, pos);
+          const line = beforeText.split('\n').length;
+          const lines = normalizedContent.split('\n');
+          const startLine = Math.max(0, line - 2);
+          const endLine = Math.min(lines.length, line + searchAnchor.split('\n').length + 1);
+          
+          matches.push({
+            position: pos,
+            line,
+            preview: lines.slice(startLine, endLine).join('\n'),
+            matchedText: fuzzyMatch ? anchor : searchAnchor,
+            startLine: startLine + 1,
+            endLine
+          });
+          pos += 1;
+        }
+      }
+      
+      return matches;
     };
 
     const simulateApply = (content, patch, fuzzyMatch = false, matchIndex = null) => {
@@ -562,46 +741,47 @@
         return { success: true, message: '新建文件', result: patch.content, isCreate: true };
       }
       
-      const normalizedContent = content.replace(/\r\n/g, '\n');
-      const normalizedAnchor = patch.anchor.replace(/\r\n/g, '\n');
-      
-      const allMatches = findAllMatches(normalizedContent, normalizedAnchor, fuzzyMatch);
-      
-      if (allMatches.length === 0) {
-        const similar = findSimilarContent(normalizedContent, normalizedAnchor);
-        const smartSuggestions = findSmartSuggestions(normalizedContent, normalizedAnchor);
+      // Check condition first
+      if (patch.condition && !evaluateCondition(content, patch.condition)) {
         return { 
           success: false, 
-          message: '锚点未找到', 
+          message: `条件不满足: ${patch.condition}`, 
           result: content,
-          similar: similar.length > 0 ? similar : null,
-          smartSuggestions: smartSuggestions.length > 0 ? smartSuggestions : null,
-          debugInfo: {
-            anchorLength: normalizedAnchor.length,
-            hasTab: normalizedAnchor.includes('\t'),
-            hasTrailingSpace: /[ \t]$/.test(normalizedAnchor),
-            lineCount: normalizedAnchor.split('\n').length
-          }
+          conditionFailed: true
         };
       }
       
-      if (allMatches.length > 1) {
-        if (matchIndex === null || matchIndex < 0 || matchIndex >= allMatches.length) {
-          return { 
-            success: false, 
-            message: `锚点匹配到 ${allMatches.length} 处`, 
-            result: content,
-            multipleMatches: allMatches,
-            matchCount: allMatches.length
-          };
-        }
+      const normalizedContent = content.replace(/\r\n/g, '\n');
+      const allMatches = findAllMatches(normalizedContent, patch.anchor, patch.useRegex, fuzzyMatch);
+      
+      if (allMatches.length === 0) {
+        return { 
+          success: false, 
+          message: patch.useRegex ? '正则无匹配' : '锚点未找到', 
+          result: content
+        };
+      }
+      
+      if (allMatches.length > 1 && matchIndex === null) {
+        return { 
+          success: false, 
+          message: `找到 ${allMatches.length} 处匹配`, 
+          result: content,
+          multipleMatches: allMatches,
+          matchCount: allMatches.length
+        };
       }
       
       const targetMatch = matchIndex !== null ? allMatches[matchIndex] : allMatches[0];
+      if (!targetMatch) {
+        return { success: false, message: '选择的匹配索引无效', result: content };
+      }
+      
       const pos = targetMatch.position;
+      const matchedText = patch.useRegex ? targetMatch.matchedText : patch.anchor.replace(/\r\n/g, '\n');
       
       const before = normalizedContent.slice(0, pos);
-      const after = normalizedContent.slice(pos + normalizedAnchor.length);
+      const after = normalizedContent.slice(pos + matchedText.length);
       let result;
       
       switch (patch.operation) {
@@ -609,12 +789,10 @@
           result = before + patch.content + after;
           break;
         case 'INSERT_AFTER':
-          const sep1 = normalizedAnchor.endsWith('\n') ? '' : '\n';
-          result = before + normalizedAnchor + sep1 + patch.content + after;
+          result = before + matchedText + '\n' + patch.content + after;
           break;
         case 'INSERT_BEFORE':
-          const sep2 = patch.content.endsWith('\n') ? '' : '\n';
-          result = before + patch.content + sep2 + normalizedAnchor + after;
+          result = before + patch.content + '\n' + matchedText + after;
           break;
         case 'DELETE':
           result = before + after;
@@ -623,17 +801,55 @@
           result = content;
       }
       
-      const line = before.split('\n').length;
       return { 
         success: true, 
-        message: `${fuzzyMatch ? '宽松匹配' : '精确匹配'} @ 行 ${line}${matchIndex !== null ? ` (第${matchIndex + 1}处)` : ''}`, 
-        result, 
-        line,
+        message: `${patch.useRegex ? '正则' : (fuzzyMatch ? '宽松' : '精确')}匹配 @ 行 ${targetMatch.line}`,
+        result,
+        line: targetMatch.line,
         fuzzyMatched: fuzzyMatch,
-        usedMatchIndex: matchIndex
+        regexMatched: patch.useRegex
       };
     };
 
+    // ============================================================================
+    // Breakpoint Preview
+    // ============================================================================
+    const computeBreakpointState = (patches, files, fuzzyMatch, breakpointIndex) => {
+      const states = {};
+      const fileContents = { ...files };
+      
+      for (let i = 0; i <= breakpointIndex && i < patches.length; i++) {
+        const patch = patches[i];
+        if (!patch.enabled) continue;
+        
+        const fileName = patch.file;
+        
+        if (patch.operation === 'CREATE') {
+          fileContents[fileName] = patch.content;
+          states[fileName] = { content: patch.content, appliedPatches: [i] };
+          continue;
+        }
+        
+        const content = fileContents[fileName] || '';
+        const result = simulateApply(content, patch, fuzzyMatch, patch.selectedMatchIndex);
+        
+        if (result.success) {
+          fileContents[fileName] = result.result;
+          if (!states[fileName]) {
+            states[fileName] = { content: result.result, appliedPatches: [i] };
+          } else {
+            states[fileName].content = result.result;
+            states[fileName].appliedPatches.push(i);
+          }
+        }
+      }
+      
+      return { states, fileContents };
+    };
+
+    // ============================================================================
+    // Validation
+    // ============================================================================
     const validatePatch = (patch) => {
       const errors = [];
       const warnings = [];
@@ -641,33 +857,47 @@
       if (!patch.file) errors.push('文件路径为空');
       
       if (patch.operation === 'CREATE') {
-        if (!patch.content?.trim()) errors.push('CREATE 操作但内容为空');
+        if (!patch.content?.trim()) errors.push('CREATE 但内容为空');
       } else {
-        if (!patch.anchor?.trim()) errors.push('锚点内容为空');
+        if (!patch.anchor?.trim()) errors.push('锚点为空');
         const anchorLines = patch.anchor?.trim().split('\n').length || 0;
-        if (anchorLines < 2) warnings.push(`锚点仅 ${anchorLines} 行`);
+        if (anchorLines < 2 && !patch.useRegex) warnings.push(`锚点仅 ${anchorLines} 行`);
         if (patch.operation !== 'DELETE' && !patch.content?.trim()) {
-          errors.push('非 DELETE/CREATE 操作但内容为空');
+          warnings.push('内容为空');
         }
-        if (patch.anchor?.includes('\t')) warnings.push('锚点包含Tab');
-        if (/[ \t]$/.test(patch.anchor)) warnings.push('锚点包含行尾空白');
+        if (patch.useRegex) {
+          try { new RegExp(patch.anchor); } 
+          catch (e) { errors.push(`正则语法错误: ${e.message}`); }
+        }
+      }
+      
+      if (patch.condition) {
+        // Validate condition syntax
+        const validPatterns = [
+          /^contains:\s*.+$/i,
+          /^not_contains:\s*.+$/i,
+          /^regex:\s*.+$/i,
+          /^line_count\s*(>|<|>=|<=|==)\s*\d+$/i
+        ];
+        const isValid = validPatterns.some(p => p.test(patch.condition));
+        if (!isValid) warnings.push('条件语法可能无效');
       }
       
       return { valid: errors.length === 0, errors, warnings };
     };
 
     const opColors = {
-      REPLACE: { bg: 'bg-blue-500/10', text: 'text-blue-400', border: 'border-blue-500/30' },
-      INSERT_AFTER: { bg: 'bg-green-500/10', text: 'text-green-400', border: 'border-green-500/30' },
-      INSERT_BEFORE: { bg: 'bg-emerald-500/10', text: 'text-emerald-400', border: 'border-emerald-500/30' },
-      DELETE: { bg: 'bg-red-500/10', text: 'text-red-400', border: 'border-red-500/30' },
-      CREATE: { bg: 'bg-purple-500/10', text: 'text-purple-400', border: 'border-purple-500/30' }
+      REPLACE: { bg: 'bg-blue-500/10', text: 'text-blue-400', border: 'border-blue-500/30', gradient: 'from-blue-500 to-cyan-500' },
+      INSERT_AFTER: { bg: 'bg-emerald-500/10', text: 'text-emerald-400', border: 'border-emerald-500/30', gradient: 'from-emerald-500 to-green-500' },
+      INSERT_BEFORE: { bg: 'bg-teal-500/10', text: 'text-teal-400', border: 'border-teal-500/30', gradient: 'from-teal-500 to-cyan-500' },
+      DELETE: { bg: 'bg-red-500/10', text: 'text-red-400', border: 'border-red-500/30', gradient: 'from-red-500 to-orange-500' },
+      CREATE: { bg: 'bg-violet-500/10', text: 'text-violet-400', border: 'border-violet-500/30', gradient: 'from-violet-500 to-purple-500' }
     };
 
     const operations = ['REPLACE', 'INSERT_AFTER', 'INSERT_BEFORE', 'DELETE', 'CREATE'];
 
     // ============================================================================
-    // History Hook (Undo/Redo)
+    // History Hook
     // ============================================================================
     const useHistory = (initialState, maxHistory = 50) => {
       const [history, setHistory] = useState([initialState]);
@@ -693,41 +923,7 @@
         if (currentIndex < history.length - 1) setCurrentIndex(prev => prev + 1);
       }, [currentIndex, history.length]);
       
-      const canUndo = currentIndex > 0;
-      const canRedo = currentIndex < history.length - 1;
-      
-      return { current, push, undo, redo, canUndo, canRedo };
-    };
-
-    // ============================================================================
-    // Dependency Analysis
-    // ============================================================================
-    const analyzeDependencies = (patches, files, fuzzyMatch) => {
-      const deps = [];
-      
-      const fileGroups = {};
-      patches.forEach((patch, index) => {
-        const file = patch.file;
-        if (!fileGroups[file]) fileGroups[file] = [];
-        fileGroups[file].push({ patch, index });
-      });
-      
-      Object.values(fileGroups).forEach(group => {
-        for (let i = 1; i < group.length; i++) {
-          const prev = group[i - 1];
-          const curr = group[i];
-          
-          deps.push({ from: prev.index, to: curr.index, type: 'order' });
-          
-          if (curr.patch.anchor && prev.patch.content) {
-            if (prev.patch.content.includes(curr.patch.anchor.split('\n')[0]?.trim())) {
-              deps.push({ from: prev.index, to: curr.index, type: 'content' });
-            }
-          }
-        }
-      });
-      
-      return deps;
+      return { current, push, undo, redo, canUndo: currentIndex > 0, canRedo: currentIndex < history.length - 1 };
     };
 
     // ============================================================================
@@ -737,393 +933,302 @@
       useEffect(() => {
         const handleKeyDown = (e) => {
           const isMod = e.ctrlKey || e.metaKey;
-          
-          // Ctrl+Z / Cmd+Z - Undo
-          if (isMod && e.key === 'z' && !e.shiftKey) {
-            e.preventDefault();
-            handlers.undo?.();
-          }
-          // Ctrl+Shift+Z / Cmd+Shift+Z - Redo
-          if (isMod && e.key === 'z' && e.shiftKey) {
-            e.preventDefault();
-            handlers.redo?.();
-          }
-          // Ctrl+Y / Cmd+Y - Redo (alternative)
-          if (isMod && e.key === 'y') {
-            e.preventDefault();
-            handlers.redo?.();
-          }
-          // Ctrl+S / Cmd+S - Save/Apply
-          if (isMod && e.key === 's') {
-            e.preventDefault();
-            handlers.save?.();
-          }
-          // Ctrl+Enter - Parse
-          if (isMod && e.key === 'Enter') {
-            e.preventDefault();
-            handlers.parse?.();
-          }
-          // Arrow Up/Down for patch navigation (when not in input)
-          if (e.key === 'ArrowUp' && e.altKey) {
-            e.preventDefault();
-            handlers.prevPatch?.();
-          }
-          if (e.key === 'ArrowDown' && e.altKey) {
-            e.preventDefault();
-            handlers.nextPatch?.();
-          }
-          // Escape - close/cancel
-          if (e.key === 'Escape') {
-            handlers.escape?.();
-          }
-          // Ctrl+N - New patch from template
-          if (isMod && e.key === 'n') {
-            e.preventDefault();
-            handlers.newPatch?.();
-          }
-          // ? - Show shortcuts help
-          if (e.key === '?' && e.shiftKey) {
-            e.preventDefault();
-            handlers.showHelp?.();
-          }
+          if (isMod && e.key === 'z' && !e.shiftKey) { e.preventDefault(); handlers.undo?.(); }
+          if (isMod && e.key === 'z' && e.shiftKey) { e.preventDefault(); handlers.redo?.(); }
+          if (isMod && e.key === 'y') { e.preventDefault(); handlers.redo?.(); }
+          if (isMod && e.key === 's') { e.preventDefault(); handlers.save?.(); }
+          if (isMod && e.key === 'Enter') { e.preventDefault(); handlers.parse?.(); }
+          if (e.key === 'Escape') handlers.escape?.();
         };
-        
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
       }, [handlers]);
     };
 
     // ============================================================================
-    // Shortcuts Help Modal
+    // Toast Component
     // ============================================================================
-    const ShortcutsModal = ({ onClose }) => (
-      <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={onClose}>
-        <div className="bg-gray-800 rounded-2xl border border-gray-700 max-w-lg w-full p-6 shadow-2xl" onClick={e => e.stopPropagation()}>
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-semibold flex items-center gap-2">
-              <Icons.Keyboard />
-              键盘快捷键
+    const Toast = ({ message, type, onClose }) => {
+      useEffect(() => {
+        const timer = setTimeout(onClose, 3000);
+        return () => clearTimeout(timer);
+      }, [onClose]);
+
+      const colors = {
+        success: 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300',
+        error: 'bg-red-500/20 border-red-500/50 text-red-300',
+        info: 'bg-accent-500/20 border-accent-500/50 text-accent-300',
+        warning: 'bg-amber-500/20 border-amber-500/50 text-amber-300'
+      };
+
+      return (
+        <div className={`fixed bottom-4 right-4 px-4 py-3 rounded-xl border ${colors[type]} z-50 glass shadow-lg`}>
+          {message}
+        </div>
+      );
+    };
+
+    // ============================================================================
+    // Modal Components
+    // ============================================================================
+    const Modal = ({ children, onClose, title, icon: Icon }) => (
+      <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4 modal-backdrop" onClick={onClose}>
+        <div className="modal-content bg-gray-900 rounded-2xl border border-gray-700/50 max-w-2xl w-full shadow-2xl max-h-[85vh] overflow-hidden flex flex-col" onClick={e => e.stopPropagation()}>
+          <div className="flex items-center justify-between p-5 border-b border-gray-800">
+            <h2 className="text-lg font-semibold flex items-center gap-2">
+              {Icon && <Icon />}
+              {title}
             </h2>
-            <button onClick={onClose} className="p-2 hover:bg-gray-700 rounded-lg text-gray-400">
+            <button onClick={onClose} className="p-2 hover:bg-gray-800 rounded-lg text-gray-400 transition-colors">
               <Icons.X />
             </button>
           </div>
-          
-          <div className="space-y-4">
-            <div className="grid grid-cols-2 gap-3">
-              {[
-                { keys: ['Ctrl', 'Z'], desc: '撤销' },
-                { keys: ['Ctrl', 'Shift', 'Z'], desc: '重做' },
-                { keys: ['Ctrl', 'S'], desc: '保存编辑' },
-                { keys: ['Ctrl', 'Enter'], desc: '解析补丁' },
-                { keys: ['Alt', '↑'], desc: '上一个补丁' },
-                { keys: ['Alt', '↓'], desc: '下一个补丁' },
-                { keys: ['Ctrl', 'N'], desc: '从模板新建' },
-                { keys: ['Esc'], desc: '取消/关闭' },
-                { keys: ['?'], desc: '显示帮助' },
-              ].map(({ keys, desc }) => (
-                <div key={desc} className="flex items-center justify-between p-2 rounded-lg bg-gray-900/50">
-                  <span className="text-gray-400 text-sm">{desc}</span>
-                  <div className="flex gap-1">
-                    {keys.map(k => <span key={k} className="kbd">{k}</span>)}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          
-          <div className="mt-6 pt-4 border-t border-gray-700 text-center text-sm text-gray-500">
-            按 <span className="kbd">Esc</span> 关闭
+          <div className="flex-1 overflow-y-auto p-5">
+            {children}
           </div>
         </div>
       </div>
     );
 
     // ============================================================================
-    // Template Selector Modal
+    // Reverse Generation Modal
     // ============================================================================
-    const TemplateSelector = ({ onSelect, onClose }) => {
-      const [search, setSearch] = useState('');
+    const ReverseGenerateModal = ({ onClose, onGenerate, files }) => {
+      const [oldFile, setOldFile] = useState('');
+      const [newFile, setNewFile] = useState('');
+      const [oldContent, setOldContent] = useState('');
+      const [newContent, setNewContent] = useState('');
+      const [fileName, setFileName] = useState('');
+      const [mode, setMode] = useState('files'); // 'files' or 'paste'
       
-      const filteredTemplates = useMemo(() => {
-        if (!search) return PATCH_TEMPLATES;
-        const q = search.toLowerCase();
-        return PATCH_TEMPLATES.filter(t => 
-          t.name.toLowerCase().includes(q) || 
-          t.description.toLowerCase().includes(q) ||
-          t.operation.toLowerCase().includes(q)
-        );
-      }, [search]);
+      const fileList = Object.keys(files);
+      
+      const handleGenerate = () => {
+        let old = mode === 'files' ? files[oldFile] : oldContent;
+        let newC = mode === 'files' ? files[newFile] : newContent;
+        let name = mode === 'files' ? newFile : fileName;
+        
+        if (!old || !newC || !name) return;
+        
+        const patches = generateFIUPFromDiff(old, newC, name);
+        onGenerate(patches);
+        onClose();
+      };
       
       return (
-        <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={onClose}>
-          <div className="template-dropdown bg-gray-800 rounded-2xl border border-gray-700 max-w-2xl w-full p-6 shadow-2xl max-h-[80vh] overflow-hidden flex flex-col" onClick={e => e.stopPropagation()}>
-            <div className="flex items-center justify-between mb-4">
-              <h2 className="text-xl font-semibold flex items-center gap-2">
-                <Icons.Template />
-                补丁模板
-              </h2>
-              <button onClick={onClose} className="p-2 hover:bg-gray-700 rounded-lg text-gray-400">
-                <Icons.X />
+        <Modal onClose={onClose} title="逆向生成 FIUP" icon={Icons.GitCompare}>
+          <div className="space-y-4">
+            <div className="flex gap-2 p-1 bg-gray-800/50 rounded-lg w-fit">
+              <button
+                onClick={() => setMode('files')}
+                className={`px-3 py-1.5 rounded-md text-sm transition-all ${mode === 'files' ? 'bg-accent-500 text-white' : 'text-gray-400 hover:text-white'}`}
+              >
+                从已上传文件
+              </button>
+              <button
+                onClick={() => setMode('paste')}
+                className={`px-3 py-1.5 rounded-md text-sm transition-all ${mode === 'paste' ? 'bg-accent-500 text-white' : 'text-gray-400 hover:text-white'}`}
+              >
+                粘贴内容
               </button>
             </div>
             
-            <div className="relative mb-4">
-              <Icons.Search />
-              <input
-                type="text"
-                value={search}
-                onChange={e => setSearch(e.target.value)}
-                placeholder="搜索模板..."
-                className="w-full bg-gray-900/50 border border-gray-700 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:border-violet-500 focus:outline-none"
-                autoFocus
-              />
-              <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500">
-                <Icons.Search />
-              </div>
-            </div>
-            
-            <div className="flex-1 overflow-y-auto space-y-2">
-              {filteredTemplates.map(template => {
-                const color = opColors[template.operation];
-                return (
-                  <button
-                    key={template.id}
-                    onClick={() => { onSelect(template); onClose(); }}
-                    className="w-full p-4 rounded-xl border border-gray-700 hover:border-violet-500/50 hover:bg-gray-700/30 transition-all text-left group"
+            {mode === 'files' ? (
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm text-gray-400 mb-2">原始文件</label>
+                  <select
+                    value={oldFile}
+                    onChange={e => setOldFile(e.target.value)}
+                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm"
                   >
-                    <div className="flex items-center gap-3 mb-2">
-                      <span className="text-2xl">{template.icon}</span>
-                      <div className="flex-1">
-                        <div className="font-medium text-white group-hover:text-violet-300">{template.name}</div>
-                        <div className="text-xs text-gray-500">{template.description}</div>
-                      </div>
-                      <span className={`px-2 py-0.5 rounded text-xs font-mono ${color?.text} ${color?.bg} border ${color?.border}`}>
-                        {template.operation}
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
-              
-              {filteredTemplates.length === 0 && (
-                <div className="text-center py-8 text-gray-500">
-                  未找到匹配的模板
+                    <option value="">选择文件...</option>
+                    {fileList.map(f => <option key={f} value={f}>{f}</option>)}
+                  </select>
                 </div>
-              )}
-            </div>
+                <div>
+                  <label className="block text-sm text-gray-400 mb-2">修改后文件</label>
+                  <select
+                    value={newFile}
+                    onChange={e => setNewFile(e.target.value)}
+                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm"
+                  >
+                    <option value="">选择文件...</option>
+                    {fileList.map(f => <option key={f} value={f}>{f}</option>)}
+                  </select>
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <div>
+                  <label className="block text-sm text-gray-400 mb-2">文件名</label>
+                  <input
+                    type="text"
+                    value={fileName}
+                    onChange={e => setFileName(e.target.value)}
+                    placeholder="src/example.py"
+                    className="w-full bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm font-mono"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-sm text-gray-400 mb-2">原始内容</label>
+                    <textarea
+                      value={oldContent}
+                      onChange={e => setOldContent(e.target.value)}
+                      placeholder="粘贴原始代码..."
+                      className="w-full h-48 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm font-mono resize-none"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm text-gray-400 mb-2">修改后内容</label>
+                    <textarea
+                      value={newContent}
+                      onChange={e => setNewContent(e.target.value)}
+                      placeholder="粘贴修改后代码..."
+                      className="w-full h-48 bg-gray-800 border border-gray-700 rounded-lg px-3 py-2 text-sm font-mono resize-none"
+                    />
+                  </div>
+                </div>
+              </div>
+            )}
             
-            <div className="mt-4 pt-4 border-t border-gray-700 text-center text-xs text-gray-500">
-              选择模板后可在编辑器中修改 · 按 <span className="kbd">Esc</span> 关闭
+            <div className="flex justify-end gap-2 pt-4 border-t border-gray-800">
+              <button onClick={onClose} className="px-4 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 text-sm">
+                取消
+              </button>
+              <button
+                onClick={handleGenerate}
+                disabled={(mode === 'files' && (!oldFile || !newFile)) || (mode === 'paste' && (!oldContent || !newContent || !fileName))}
+                className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-accent-500 to-violet-500 text-white text-sm font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                <Icons.Wand /> 生成补丁
+              </button>
             </div>
           </div>
-        </div>
+        </Modal>
       );
     };
 
     // ============================================================================
-    // Smart Suggestion Panel
+    // Conflict Display
     // ============================================================================
-    const SmartSuggestionPanel = ({ suggestions, onApply, fileName }) => {
-      const lang = getLanguageFromFileName(fileName);
+    const ConflictPanel = ({ conflicts, patches, onJumpToPatch }) => {
+      if (conflicts.length === 0) return null;
       
       return (
-        <div className="mt-3 p-4 bg-gradient-to-br from-violet-500/10 to-fuchsia-500/10 rounded-xl border border-violet-500/30">
-          <div className="flex items-center gap-2 text-sm font-medium text-violet-300 mb-3">
-            <Icons.Wand />
-            智能建议 - 相似代码段
+        <div className="mb-4 p-4 bg-red-500/10 rounded-xl border border-red-500/30">
+          <div className="flex items-center gap-2 text-red-400 font-medium mb-3">
+            <Icons.AlertOctagon />
+            检测到 {conflicts.length} 个冲突
           </div>
-          <div className="space-y-3 max-h-64 overflow-y-auto">
-            {suggestions.map((sug, idx) => (
-              <div 
-                key={idx}
-                className="p-3 bg-black/30 rounded-lg border border-gray-700 hover:border-violet-500/50 cursor-pointer transition-all group"
-                onClick={() => onApply(sug)}
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <div className="flex items-center gap-2">
-                    <Icons.MapPin />
-                    <span className="text-sm font-medium text-violet-300">行 {sug.line}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <span className={`text-xs px-2 py-0.5 rounded ${
-                      sug.similarity >= 80 ? 'bg-green-500/20 text-green-400' :
-                      sug.similarity >= 60 ? 'bg-yellow-500/20 text-yellow-400' :
-                      'bg-orange-500/20 text-orange-400'
-                    }`}>
-                      {sug.similarity}% 相似
-                    </span>
-                    <span className="text-xs text-gray-500 opacity-0 group-hover:opacity-100 transition-opacity">
-                      点击应用
-                    </span>
-                  </div>
+          <div className="space-y-2">
+            {conflicts.map((conflict, idx) => (
+              <div key={idx} className="p-3 bg-black/30 rounded-lg flex items-center justify-between">
+                <div className="text-sm">
+                  <span className="text-gray-400">{conflict.file}</span>
+                  <span className="text-red-400 ml-2">
+                    补丁 #{conflict.patches[0] + 1} 与 #{conflict.patches[1] + 1} 
+                    在行 {conflict.lines[0]}-{conflict.lines[1]} 重叠
+                  </span>
                 </div>
-                <SyntaxHighlightedCode 
-                  code={sug.preview} 
-                  language={lang}
-                  className="text-xs"
-                />
+                <div className="flex gap-1">
+                  {conflict.patches.map(pIdx => (
+                    <button
+                      key={pIdx}
+                      onClick={() => onJumpToPatch(patches[pIdx]?.id)}
+                      className="px-2 py-1 text-xs rounded bg-red-500/20 hover:bg-red-500/30 text-red-300"
+                    >
+                      #{pIdx + 1}
+                    </button>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
-          <div className="mt-3 text-xs text-gray-500 flex items-center gap-1">
-            <Icons.Info />
-            点击建议可自动更新锚点
+        </div>
+      );
+    };
+
+    // ============================================================================
+    // Breakpoint Slider
+    // ============================================================================
+    const BreakpointSlider = ({ patches, value, onChange, onPreview }) => {
+      const enabledCount = patches.filter(p => p.enabled).length;
+      
+      return (
+        <div className="p-4 bg-gray-800/30 rounded-xl border border-gray-700/50">
+          <div className="flex items-center justify-between mb-3">
+            <div className="flex items-center gap-2 text-sm font-medium text-gray-300">
+              <Icons.Sliders />
+              断点预览
+            </div>
+            <div className="text-sm text-accent-400">
+              应用到第 {value + 1} 个补丁
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-4">
+            <input
+              type="range"
+              min="0"
+              max={patches.length - 1}
+              value={value}
+              onChange={e => onChange(parseInt(e.target.value))}
+              className="flex-1"
+            />
+            <button
+              onClick={() => onPreview(value)}
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-accent-500/20 hover:bg-accent-500/30 text-accent-400 text-sm"
+            >
+              <Icons.Eye /> 预览
+            </button>
+          </div>
+          
+          <div className="flex justify-between mt-2 text-xs text-gray-500">
+            <span>开始</span>
+            <span>第 {value + 1} / {patches.length} 个补丁</span>
+            <span>全部</span>
           </div>
         </div>
       );
     };
 
     // ============================================================================
-    // DiffView Component with Inline Diff
+    // DiffView Component
     // ============================================================================
-    const DiffView = ({ original, modified, fileName, showInlineDiff = true }) => {
+    const DiffView = ({ original, modified, fileName }) => {
       const lang = getLanguageFromFileName(fileName);
       
       const diff = useMemo(() => {
-        if (!original && !modified) return [];
         const oldLines = (original || '').split('\n');
         const newLines = (modified || '').split('\n');
-        const result = [];
-        
-        let i = 0, j = 0;
-        while (i < oldLines.length || j < newLines.length) {
-          if (i < oldLines.length && j < newLines.length && oldLines[i] === newLines[j]) {
-            result.push({ type: 'same', content: oldLines[i], lineOld: i + 1, lineNew: j + 1 });
-            i++; j++;
-          } else if (j < newLines.length && (i >= oldLines.length || !oldLines.includes(newLines[j]))) {
-            // Check for inline diff with previous del line
-            const prevDel = result.length > 0 && result[result.length - 1].type === 'del' ? result[result.length - 1] : null;
-            if (showInlineDiff && prevDel) {
-              const inlineDiff = computeInlineDiff(prevDel.content, newLines[j]);
-              prevDel.inlineDiff = inlineDiff.oldParts;
-              result.push({ type: 'add', content: newLines[j], lineNew: j + 1, inlineDiff: inlineDiff.newParts });
-            } else {
-              result.push({ type: 'add', content: newLines[j], lineNew: j + 1 });
-            }
-            j++;
-          } else if (i < oldLines.length) {
-            result.push({ type: 'del', content: oldLines[i], lineOld: i + 1 });
-            i++;
-          }
-        }
-        return result;
-      }, [original, modified, showInlineDiff]);
-      
-      const renderLine = (line) => {
-        if (line.inlineDiff) {
-          return <span dangerouslySetInnerHTML={{ __html: renderInlineDiff(line.inlineDiff) }} />;
-        }
-        // Apply syntax highlighting for unchanged lines
-        if (line.type === 'same') {
-          return <span dangerouslySetInnerHTML={{ __html: highlightCode(line.content, lang) }} />;
-        }
-        return line.content;
-      };
+        return computeDiff(oldLines, newLines);
+      }, [original, modified]);
       
       return (
         <div className="bg-gray-900/50 rounded-xl overflow-hidden border border-gray-700/50">
           <div className="flex items-center justify-between px-4 py-2 border-b border-gray-700/50 bg-gray-800/30">
             <span className="text-xs text-gray-400 font-mono">{fileName}</span>
             <span className="text-xs text-gray-500">
-              {diff.filter(d => d.type === 'add').length} 添加 / {diff.filter(d => d.type === 'del').length} 删除
+              +{diff.filter(d => d.type === 'add').length} / -{diff.filter(d => d.type === 'del').length}
             </span>
           </div>
           <div className="overflow-x-auto max-h-96">
             <pre className="text-sm font-mono">
               {diff.map((line, idx) => (
                 <div key={idx} className={`px-4 py-0.5 flex ${
-                  line.type === 'add' ? 'bg-green-500/10 text-green-300' : 
+                  line.type === 'add' ? 'bg-emerald-500/10 text-emerald-300' : 
                   line.type === 'del' ? 'bg-red-500/10 text-red-300' : 
                   'text-gray-400'
                 }`}>
-                  <span className="w-12 text-gray-600 select-none text-right pr-2 shrink-0">{line.lineOld || ''}</span>
-                  <span className="w-12 text-gray-600 select-none text-right pr-2 shrink-0">{line.lineNew || ''}</span>
-                  <span className="w-6 select-none shrink-0">{line.type === 'add' ? '+' : line.type === 'del' ? '-' : ' '}</span>
-                  <span className="flex-1 whitespace-pre">{renderLine(line)}</span>
+                  <span className="w-10 text-gray-600 select-none text-right pr-2 shrink-0">{line.oldLine || ''}</span>
+                  <span className="w-10 text-gray-600 select-none text-right pr-2 shrink-0">{line.newLine || ''}</span>
+                  <span className="w-5 select-none shrink-0">{line.type === 'add' ? '+' : line.type === 'del' ? '-' : ' '}</span>
+                  <span className="flex-1 whitespace-pre">{line.content}</span>
                 </div>
               ))}
             </pre>
-          </div>
-        </div>
-      );
-    };
-
-    // ============================================================================
-    // Dependency Visualization Component
-    // ============================================================================
-    const DependencyGraph = ({ patches, dependencies, onPatchClick }) => {
-      const fileGroups = useMemo(() => {
-        const groups = {};
-        patches.forEach((patch, index) => {
-          const file = patch.file;
-          if (!groups[file]) groups[file] = [];
-          groups[file].push({ patch, index });
-        });
-        return groups;
-      }, [patches]);
-      
-      const contentDeps = dependencies.filter(d => d.type === 'content');
-      
-      return (
-        <div className="bg-gray-800/30 rounded-xl border border-gray-700/50 p-4">
-          <div className="flex items-center gap-2 mb-4 text-sm font-medium text-gray-300">
-            <Icons.Network />
-            补丁依赖关系
-          </div>
-          
-          <div className="space-y-4">
-            {Object.entries(fileGroups).map(([file, group]) => (
-              <div key={file} className="bg-gray-900/50 rounded-lg p-3">
-                <div className="text-xs text-gray-500 font-mono mb-2 flex items-center gap-2">
-                  <Icons.FileText />
-                  {file}
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  {group.map(({ patch, index }) => {
-                    const hasContentDep = contentDeps.some(d => d.to === index);
-                    const color = opColors[patch.operation] || opColors.REPLACE;
-                    return (
-                      <button
-                        key={patch.id}
-                        onClick={() => onPatchClick(patch.id)}
-                        className={`relative px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${color.bg} ${color.text} border ${color.border} hover:scale-105`}
-                      >
-                        #{index + 1} {patch.operation}
-                        {hasContentDep && (
-                          <span className="absolute -top-1 -right-1 w-3 h-3 bg-orange-500 rounded-full flex items-center justify-center text-[8px] text-white">
-                            ⚡
-                          </span>
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-                {group.length > 1 && (
-                  <div className="mt-2 text-xs text-gray-600 flex items-center gap-1">
-                    <Icons.ArrowDown />
-                    执行顺序：从左到右
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-          
-          {contentDeps.length > 0 && (
-            <div className="mt-4 p-3 bg-orange-500/10 rounded-lg border border-orange-500/30">
-              <div className="text-xs font-medium text-orange-300 mb-2">⚡ 内容依赖</div>
-              <div className="space-y-1">
-                {contentDeps.map((dep, i) => (
-                  <div key={i} className="text-xs text-orange-200/70">
-                    补丁 #{dep.from + 1} → #{dep.to + 1}（锚点依赖前序内容）
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-          
-          <div className="mt-3 text-xs text-gray-500">
-            💡 同一文件的补丁按顺序依次应用，带 ⚡ 标记表示锚点依赖前序补丁的输出
           </div>
         </div>
       );
@@ -1146,19 +1251,16 @@
       fileContent,
       accumulatedContent,
       fuzzyMatch,
-      onDragStart,
-      onDragOver,
-      onDrop,
-      isDragging,
-      isDropTarget,
-      isActive
+      hasConflict
     }) => {
       const [isEditing, setIsEditing] = useState(false);
       const [editData, setEditData] = useState({
         file: patch.file,
         operation: patch.operation,
         anchor: patch.anchor,
-        content: patch.content
+        content: patch.content,
+        useRegex: patch.useRegex,
+        condition: patch.condition
       });
 
       const validation = useMemo(() => validatePatch(patch), [patch]);
@@ -1166,20 +1268,20 @@
       const language = getLanguageFromFileName(patch.file);
       
       const applyResult = useMemo(() => {
+        if (!patch.enabled) return { success: false, message: '已禁用', disabled: true };
         if (patch.operation === 'CREATE') return simulateApply('', patch, false);
         if (!effectiveContent) return null;
         
-        const exactResult = simulateApply(effectiveContent, patch, false, patch.selectedMatchIndex);
-        if (exactResult.success) return { ...exactResult, usedAccumulated: !!accumulatedContent };
+        const result = simulateApply(effectiveContent, patch, fuzzyMatch, patch.selectedMatchIndex);
+        if (result.success) return result;
         
-        if (fuzzyMatch) {
+        if (!patch.useRegex && fuzzyMatch) {
           const fuzzyResult = simulateApply(effectiveContent, patch, true, patch.selectedMatchIndex);
-          if (fuzzyResult.success) return { ...fuzzyResult, wasFuzzy: true, usedAccumulated: !!accumulatedContent };
-          return { ...fuzzyResult, usedAccumulated: !!accumulatedContent };
+          if (fuzzyResult.success) return { ...fuzzyResult, wasFuzzy: true };
         }
         
-        return { ...exactResult, usedAccumulated: !!accumulatedContent };
-      }, [effectiveContent, patch, fuzzyMatch, accumulatedContent]);
+        return result;
+      }, [effectiveContent, patch, fuzzyMatch]);
       
       const color = opColors[patch.operation] || opColors.REPLACE;
 
@@ -1193,44 +1295,24 @@
         onUpdate({ ...patch, selectedMatchIndex: matchIdx });
       };
 
-      const handleApplySuggestion = (suggestion) => {
-        // Update anchor with the suggested code
-        const newAnchor = suggestion.preview;
-        setEditData(prev => ({ ...prev, anchor: newAnchor }));
-        onUpdate({ ...patch, anchor: newAnchor, raw: generateRaw({ ...patch, anchor: newAnchor }), selectedMatchIndex: null });
-      };
-
-      const handleKeyDown = (e) => {
-        if (e.key === 'Tab') {
-          e.preventDefault();
-          const target = e.target;
-          const start = target.selectionStart;
-          const newValue = target.value.substring(0, start) + '  ' + target.value.substring(target.selectionEnd);
-          const fieldName = target.dataset.field;
-          if (fieldName) {
-            setEditData(prev => ({ ...prev, [fieldName]: newValue }));
-            setTimeout(() => { target.selectionStart = target.selectionEnd = start + 2; }, 0);
-          }
-        }
-        // Ctrl+S to save while editing
-        if ((e.ctrlKey || e.metaKey) && e.key === 's') {
-          e.preventDefault();
-          handleSaveEdit();
-        }
+      const handleToggleEnabled = (e) => {
+        e.stopPropagation();
+        onUpdate({ ...patch, enabled: !patch.enabled });
       };
       
       return (
-        <div 
-          className={`rounded-xl border ${color.border} ${color.bg} overflow-hidden transition-all duration-200 ${isDragging ? 'dragging' : ''} ${isDropTarget ? 'drag-over' : ''} ${isActive ? 'patch-active' : ''}`}
-          draggable
-          onDragStart={(e) => onDragStart(e, index)}
-          onDragOver={(e) => onDragOver(e, index)}
-          onDrop={(e) => onDrop(e, index)}
-        >
+        <div className={`rounded-xl border transition-all duration-200 ${hasConflict ? 'border-red-500/50 conflict-pulse' : color.border} ${color.bg} ${!patch.enabled ? 'opacity-50' : ''}`}>
           <div className="flex items-center gap-2 p-4 cursor-pointer hover:bg-white/5" onClick={onToggle}>
-            <div className="drag-handle text-gray-600 hover:text-gray-400" onClick={(e) => e.stopPropagation()}>
-              <Icons.GripVertical />
-            </div>
+            <button
+              onClick={handleToggleEnabled}
+              className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${
+                patch.enabled 
+                  ? 'bg-accent-500 border-accent-500 text-white' 
+                  : 'border-gray-600 text-transparent hover:border-gray-500'
+              }`}
+            >
+              {patch.enabled && <Icons.CheckCircle />}
+            </button>
             
             <div className="text-gray-500">
               {expanded ? <Icons.ChevronDown /> : <Icons.ChevronRight />}
@@ -1238,236 +1320,214 @@
             
             <span className="text-gray-600 text-xs font-mono w-6">#{index + 1}</span>
             
-            {isEditing ? (
-              <select
-                value={editData.operation}
-                onChange={(e) => setEditData(prev => ({ ...prev, operation: e.target.value }))}
-                onClick={(e) => e.stopPropagation()}
-                className={`px-2 py-0.5 rounded text-xs font-mono font-medium ${color.text} bg-black/30 border ${color.border}`}
-              >
-                {operations.map(op => <option key={op} value={op}>{op}</option>)}
-              </select>
-            ) : (
-              <span className={`px-2 py-0.5 rounded text-xs font-mono font-medium ${color.text} ${color.bg} border ${color.border}`}>
-                {patch.operation}
-              </span>
-            )}
+            <span className={`px-2 py-0.5 rounded text-xs font-mono font-medium ${color.text} ${color.bg} border ${color.border}`}>
+              {patch.operation}
+            </span>
             
-            {isEditing ? (
-              <input
-                type="text"
-                value={editData.file}
-                onChange={(e) => setEditData(prev => ({ ...prev, file: e.target.value }))}
-                onClick={(e) => e.stopPropagation()}
-                className="text-gray-300 font-mono text-sm flex-1 bg-black/30 border border-gray-600 rounded px-2 py-0.5"
-              />
-            ) : (
-              <span className="text-gray-300 font-mono text-sm flex-1 truncate">{patch.file}</span>
-            )}
+            <span className="text-gray-300 font-mono text-sm flex-1 truncate">{patch.file}</span>
             
-            <div className="flex items-center gap-1">
-              {!isEditing && (
-                <>
-                  {applyResult?.usedAccumulated && applyResult?.success && (
-                    <span className="text-cyan-400 text-xs" title="增量匹配"><Icons.Layers /></span>
-                  )}
-                  {applyResult?.wasFuzzy && (
-                    <span className="text-yellow-500 text-xs" title="宽松匹配"><Icons.Zap /></span>
-                  )}
-                  {patch.selectedMatchIndex !== null && (
-                    <span className="text-orange-400 text-xs" title={`已选择第${patch.selectedMatchIndex + 1}处`}><Icons.Target /></span>
-                  )}
-                  {validation.warnings.length > 0 && (
-                    <span className="text-yellow-500"><Icons.AlertTriangle /></span>
-                  )}
-                  {applyResult?.success === true && (
-                    <span className="text-green-500"><Icons.CheckCircle /></span>
-                  )}
-                  {applyResult?.success === false && (
-                    <span className="text-red-500"><Icons.XCircle /></span>
-                  )}
-                </>
+            <div className="flex items-center gap-1.5">
+              {patch.useRegex && (
+                <span className="text-xs px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-400 border border-fuchsia-500/30">
+                  <Icons.Regex />
+                </span>
+              )}
+              {patch.condition && (
+                <span className="text-xs px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30" title={patch.condition}>
+                  <Icons.Filter />
+                </span>
+              )}
+              {hasConflict && (
+                <span className="text-red-400"><Icons.AlertOctagon /></span>
+              )}
+              {validation.warnings.length > 0 && (
+                <span className="text-yellow-500"><Icons.AlertTriangle /></span>
+              )}
+              {applyResult?.success === true && (
+                <span className="text-emerald-500"><Icons.CheckCircle /></span>
+              )}
+              {applyResult?.success === false && !applyResult?.disabled && (
+                <span className="text-red-500"><Icons.XCircle /></span>
               )}
             </div>
             
             <div className="flex items-center gap-1">
-              <button
-                onClick={(e) => { e.stopPropagation(); onMoveUp(); }}
-                disabled={!canMoveUp}
-                className="p-1 rounded hover:bg-gray-700/50 text-gray-500 hover:text-gray-300 disabled:opacity-30 disabled:cursor-not-allowed"
-                title="上移 (Alt+↑)"
-              >
+              <button onClick={(e) => { e.stopPropagation(); onMoveUp(); }} disabled={!canMoveUp} className="p-1 rounded hover:bg-gray-700/50 text-gray-500 hover:text-gray-300 disabled:opacity-30">
                 <Icons.ArrowUp />
               </button>
-              <button
-                onClick={(e) => { e.stopPropagation(); onMoveDown(); }}
-                disabled={!canMoveDown}
-                className="p-1 rounded hover:bg-gray-700/50 text-gray-500 hover:text-gray-300 disabled:opacity-30 disabled:cursor-not-allowed"
-                title="下移 (Alt+↓)"
-              >
+              <button onClick={(e) => { e.stopPropagation(); onMoveDown(); }} disabled={!canMoveDown} className="p-1 rounded hover:bg-gray-700/50 text-gray-500 hover:text-gray-300 disabled:opacity-30">
                 <Icons.ArrowDown />
               </button>
+              <button onClick={(e) => { e.stopPropagation(); setEditData({ file: patch.file, operation: patch.operation, anchor: patch.anchor, content: patch.content, useRegex: patch.useRegex, condition: patch.condition }); setIsEditing(true); }} className="p-1.5 rounded-lg hover:bg-accent-500/20 text-gray-500 hover:text-accent-400">
+                <Icons.Edit />
+              </button>
+              <button onClick={(e) => { e.stopPropagation(); onDelete(); }} className="p-1.5 rounded-lg hover:bg-red-500/20 text-gray-500 hover:text-red-400">
+                <Icons.Trash2 />
+              </button>
             </div>
-            
-            {isEditing ? (
-              <div className="flex items-center gap-1">
-                <button onClick={handleSaveEdit} className="p-1.5 rounded-lg bg-green-500/20 hover:bg-green-500/30 text-green-400" title="保存 (Ctrl+S)"><Icons.Save /></button>
-                <button onClick={(e) => { e.stopPropagation(); setIsEditing(false); }} className="p-1.5 rounded-lg bg-gray-700/50 hover:bg-gray-700 text-gray-400" title="取消 (Esc)"><Icons.X /></button>
-              </div>
-            ) : (
-              <div className="flex items-center gap-1">
-                <button onClick={(e) => { e.stopPropagation(); setEditData({ file: patch.file, operation: patch.operation, anchor: patch.anchor, content: patch.content }); setIsEditing(true); }} className="p-1.5 rounded-lg hover:bg-violet-500/20 text-gray-500 hover:text-violet-400"><Icons.Edit /></button>
-                <button onClick={(e) => { e.stopPropagation(); onDelete(); }} className="p-1.5 rounded-lg hover:bg-red-500/20 text-gray-500 hover:text-red-400"><Icons.Trash2 /></button>
-              </div>
-            )}
           </div>
           
           {expanded && (
             <div className="px-4 pb-4 space-y-4">
-              {!isEditing && (!validation.valid || validation.warnings.length > 0) && (
-                <div className="space-y-1">
-                  {validation.errors.map((err, i) => (
-                    <div key={i} className="flex items-center gap-2 text-sm text-red-400"><Icons.XCircle /> {err}</div>
-                  ))}
-                  {validation.warnings.map((warn, i) => (
-                    <div key={i} className="flex items-center gap-2 text-sm text-yellow-500"><Icons.AlertTriangle /> {warn}</div>
-                  ))}
-                </div>
-              )}
-              
-              {!isEditing && applyResult && (
-                <div>
-                  <div className={`flex items-center gap-2 text-sm ${applyResult.success ? (applyResult.wasFuzzy ? 'text-yellow-400' : 'text-green-400') : 'text-red-400'}`}>
-                    {applyResult.success ? <Icons.CheckCircle /> : <Icons.XCircle />}
-                    {applyResult.message}
-                    {applyResult.usedAccumulated && applyResult.success && (
-                      <span className="text-xs text-cyan-400 ml-2">(增量模式)</span>
-                    )}
+              {isEditing ? (
+                <div className="space-y-4">
+                  <div className="grid grid-cols-2 gap-4">
+                    <div>
+                      <label className="block text-xs text-gray-500 mb-1">操作类型</label>
+                      <select
+                        value={editData.operation}
+                        onChange={(e) => setEditData(prev => ({ ...prev, operation: e.target.value }))}
+                        className={`w-full px-3 py-2 rounded-lg text-sm font-mono ${color.text} bg-black/30 border ${color.border}`}
+                      >
+                        {operations.map(op => <option key={op} value={op}>{op}</option>)}
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-xs text-gray-500 mb-1">文件路径</label>
+                      <input
+                        type="text"
+                        value={editData.file}
+                        onChange={(e) => setEditData(prev => ({ ...prev, file: e.target.value }))}
+                        className="w-full bg-black/30 border border-gray-600 rounded-lg px-3 py-2 text-sm font-mono"
+                      />
+                    </div>
                   </div>
                   
-                  {!applyResult.success && applyResult.multipleMatches && (
-                    <div className="mt-3 p-4 bg-orange-500/10 rounded-lg border border-orange-500/30">
-                      <div className="flex items-center gap-2 text-sm font-medium text-orange-300 mb-3">
-                        <Icons.Target />
-                        找到 {applyResult.matchCount} 处匹配，请选择：
-                      </div>
-                      <div className="space-y-2 max-h-48 overflow-y-auto">
-                        {applyResult.multipleMatches.map((match, idx) => (
-                          <div 
-                            key={idx}
-                            className={`p-3 rounded-lg border cursor-pointer transition-all ${
-                              patch.selectedMatchIndex === idx 
-                                ? 'bg-orange-500/20 border-orange-500/50' 
-                                : 'bg-black/20 border-gray-700 hover:border-orange-500/30'
-                            }`}
-                            onClick={(e) => { e.stopPropagation(); handleSelectMatch(idx); }}
-                          >
-                            <div className="flex items-center gap-2 mb-2">
-                              <Icons.MapPin />
-                              <span className="text-sm font-medium text-orange-300">位置 {idx + 1}: 行 {match.line}</span>
-                              {patch.selectedMatchIndex === idx && (
-                                <span className="text-xs bg-orange-500/30 px-2 py-0.5 rounded text-orange-200">已选择</span>
-                              )}
-                            </div>
-                            <SyntaxHighlightedCode code={match.preview} language={language} className="text-xs" />
-                          </div>
-                        ))}
-                      </div>
+                  <div className="flex items-center gap-4">
+                    <label className="flex items-center gap-2 text-sm text-gray-400 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={editData.useRegex}
+                        onChange={(e) => setEditData(prev => ({ ...prev, useRegex: e.target.checked }))}
+                        className="w-4 h-4 rounded border-gray-600 bg-gray-800"
+                      />
+                      <Icons.Regex /> 正则匹配
+                    </label>
+                    <div className="flex-1">
+                      <input
+                        type="text"
+                        value={editData.condition}
+                        onChange={(e) => setEditData(prev => ({ ...prev, condition: e.target.value }))}
+                        placeholder="条件 (如: contains: something)"
+                        className="w-full bg-black/30 border border-gray-600 rounded-lg px-3 py-1.5 text-sm font-mono"
+                      />
+                    </div>
+                  </div>
+                  
+                  {editData.operation !== 'CREATE' && (
+                    <div>
+                      <label className="block text-xs text-gray-500 mb-1">{editData.useRegex ? '正则表达式' : 'ANCHOR'}</label>
+                      <textarea
+                        value={editData.anchor}
+                        onChange={(e) => setEditData(prev => ({ ...prev, anchor: e.target.value }))}
+                        className="edit-area w-full bg-black/30 rounded-lg p-3 text-sm text-gray-300 font-mono whitespace-pre border border-gray-600 focus:border-accent-500 resize-y min-h-[80px]"
+                      />
                     </div>
                   )}
                   
-                  {/* Smart Suggestions */}
-                  {!applyResult.success && applyResult.smartSuggestions && !applyResult.multipleMatches && (
-                    <SmartSuggestionPanel 
-                      suggestions={applyResult.smartSuggestions} 
-                      onApply={handleApplySuggestion}
-                      fileName={patch.file}
-                    />
+                  {editData.operation !== 'DELETE' && (
+                    <div>
+                      <label className="block text-xs text-gray-500 mb-1">CONTENT</label>
+                      <textarea
+                        value={editData.content}
+                        onChange={(e) => setEditData(prev => ({ ...prev, content: e.target.value }))}
+                        className="edit-area w-full bg-black/30 rounded-lg p-3 text-sm text-emerald-300 font-mono whitespace-pre border border-gray-600 focus:border-accent-500 resize-y min-h-[80px]"
+                      />
+                    </div>
                   )}
                   
-                  {/* Legacy similar content (fallback) */}
-                  {!applyResult.success && applyResult.similar && !applyResult.multipleMatches && !applyResult.smartSuggestions && (
-                    <div className="mt-2 p-3 bg-blue-500/10 rounded-lg border border-blue-500/30">
-                      <div className="text-xs font-medium text-blue-400 mb-2">首行相似内容：</div>
-                      {applyResult.similar.map((sim, idx) => (
-                        <div key={idx} className="mt-2 text-xs">
-                          <div className="text-gray-400 mb-1">行 {sim.line}:</div>
-                          <SyntaxHighlightedCode code={sim.preview} language={language} className="text-xs" />
-                        </div>
+                  <div className="flex items-center gap-2 pt-2 border-t border-gray-700/50">
+                    <button onClick={handleSaveEdit} className="flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 text-sm font-medium">
+                      <Icons.Save /> 保存
+                    </button>
+                    <button onClick={() => setIsEditing(false)} className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-700/50 hover:bg-gray-700 text-gray-400 text-sm">
+                      <Icons.X /> 取消
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  {(!validation.valid || validation.warnings.length > 0) && (
+                    <div className="space-y-1">
+                      {validation.errors.map((err, i) => (
+                        <div key={i} className="flex items-center gap-2 text-sm text-red-400"><Icons.XCircle /> {err}</div>
+                      ))}
+                      {validation.warnings.map((warn, i) => (
+                        <div key={i} className="flex items-center gap-2 text-sm text-yellow-500"><Icons.AlertTriangle /> {warn}</div>
                       ))}
                     </div>
                   )}
-                </div>
-              )}
-              
-              {(isEditing ? editData.operation !== 'CREATE' : patch.operation !== 'CREATE') && (
-                <div>
-                  <div className="text-xs text-gray-500 mb-1.5 font-medium flex items-center justify-between">
-                    <span>ANCHOR</span>
-                  </div>
-                  {isEditing ? (
-                    <textarea
-                      value={editData.anchor}
-                      onChange={(e) => setEditData(prev => ({ ...prev, anchor: e.target.value }))}
-                      onKeyDown={handleKeyDown}
-                      data-field="anchor"
-                      className="edit-area w-full bg-black/30 rounded-lg p-3 text-sm text-gray-300 font-mono whitespace-pre border border-gray-600 focus:border-violet-500 resize-y min-h-[80px]"
-                    />
-                  ) : (
-                    <SyntaxHighlightedCode code={patch.anchor} language={language} className="text-gray-300" />
+                  
+                  {applyResult && (
+                    <div>
+                      <div className={`flex items-center gap-2 text-sm ${applyResult.success ? 'text-emerald-400' : (applyResult.disabled ? 'text-gray-500' : 'text-red-400')}`}>
+                        {applyResult.success ? <Icons.CheckCircle /> : <Icons.XCircle />}
+                        {applyResult.message}
+                        {applyResult.regexMatched && <span className="text-xs text-fuchsia-400 ml-1">(正则)</span>}
+                        {applyResult.wasFuzzy && <span className="text-xs text-yellow-400 ml-1">(宽松)</span>}
+                      </div>
+                      
+                      {applyResult.multipleMatches && (
+                        <div className="mt-3 p-4 bg-orange-500/10 rounded-lg border border-orange-500/30">
+                          <div className="flex items-center gap-2 text-sm font-medium text-orange-300 mb-3">
+                            <Icons.Target />
+                            找到 {applyResult.matchCount} 处匹配：
+                          </div>
+                          <div className="space-y-2 max-h-48 overflow-y-auto">
+                            {applyResult.multipleMatches.map((match, idx) => (
+                              <div 
+                                key={idx}
+                                className={`p-3 rounded-lg border cursor-pointer transition-all ${
+                                  patch.selectedMatchIndex === idx 
+                                    ? 'bg-orange-500/20 border-orange-500/50' 
+                                    : 'bg-black/20 border-gray-700 hover:border-orange-500/30'
+                                }`}
+                                onClick={() => handleSelectMatch(idx)}
+                              >
+                                <div className="flex items-center gap-2 mb-2">
+                                  <Icons.MapPin />
+                                  <span className="text-sm font-medium text-orange-300">行 {match.line}</span>
+                                  {patch.selectedMatchIndex === idx && (
+                                    <span className="text-xs bg-orange-500/30 px-2 py-0.5 rounded">已选</span>
+                                  )}
+                                </div>
+                                <SyntaxHighlightedCode code={match.preview} language={language} className="text-xs" />
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
                   )}
-                </div>
-              )}
-              
-              {(isEditing ? (editData.operation !== 'DELETE' || editData.content) : patch.content) && (
-                <div>
-                  <div className="text-xs text-gray-500 mb-1.5 font-medium">CONTENT</div>
-                  {isEditing ? (
-                    <textarea
-                      value={editData.content}
-                      onChange={(e) => setEditData(prev => ({ ...prev, content: e.target.value }))}
-                      onKeyDown={handleKeyDown}
-                      data-field="content"
-                      className="edit-area w-full bg-black/30 rounded-lg p-3 text-sm text-green-300 font-mono whitespace-pre border border-gray-600 focus:border-violet-500 resize-y min-h-[80px]"
-                    />
-                  ) : (
-                    <SyntaxHighlightedCode code={patch.content} language={language} className="text-green-300" />
+                  
+                  {patch.condition && (
+                    <div className="flex items-center gap-2 text-sm text-amber-400 bg-amber-500/10 p-2 rounded-lg">
+                      <Icons.Filter />
+                      条件: <code className="font-mono text-xs bg-black/30 px-1 rounded">{patch.condition}</code>
+                    </div>
                   )}
-                </div>
-              )}
-
-              {isEditing && (
-                <div className="flex items-center gap-2 pt-2 border-t border-gray-700/50">
-                  <button onClick={handleSaveEdit} className="flex items-center gap-2 px-4 py-2 rounded-lg bg-green-500/20 hover:bg-green-500/30 text-green-400 text-sm font-medium">
-                    <Icons.Save /> 保存 <span className="kbd text-[10px]">Ctrl+S</span>
-                  </button>
-                  <button onClick={(e) => { e.stopPropagation(); setIsEditing(false); }} className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-700/50 hover:bg-gray-700 text-gray-400 text-sm font-medium">
-                    <Icons.X /> 取消
-                  </button>
-                </div>
+                  
+                  {patch.operation !== 'CREATE' && (
+                    <div>
+                      <div className="text-xs text-gray-500 mb-1.5 font-medium flex items-center gap-2">
+                        {patch.useRegex ? <><Icons.Regex /> 正则表达式</> : 'ANCHOR'}
+                      </div>
+                      <SyntaxHighlightedCode code={patch.anchor} language={patch.useRegex ? 'text' : language} />
+                    </div>
+                  )}
+                  
+                  {patch.content && (
+                    <div>
+                      <div className="text-xs text-gray-500 mb-1.5 font-medium">CONTENT</div>
+                      <SyntaxHighlightedCode code={patch.content} language={language} className="text-emerald-300" />
+                    </div>
+                  )}
+                </>
               )}
             </div>
           )}
         </div>
       );
-    };
-
-    // ============================================================================
-    // Toast Component
-    // ============================================================================
-    const Toast = ({ message, type, onClose }) => {
-      useEffect(() => {
-        const timer = setTimeout(onClose, 3000);
-        return () => clearTimeout(timer);
-      }, [onClose]);
-
-      const colors = {
-        success: 'bg-green-500/20 border-green-500/50 text-green-300',
-        error: 'bg-red-500/20 border-red-500/50 text-red-300',
-        info: 'bg-blue-500/20 border-blue-500/50 text-blue-300'
-      };
-
-      return <div className={`fixed bottom-4 right-4 px-4 py-3 rounded-lg border ${colors[type]} z-50`}>{message}</div>;
     };
 
     // ============================================================================
@@ -1478,18 +1538,14 @@
       const patchHistory = useHistory([]);
       const fileHistory = useHistory({});
       const [expandedPatch, setExpandedPatch] = useState(null);
-      const [activePatchIndex, setActivePatchIndex] = useState(0);
       const [activeTab, setActiveTab] = useState('input');
       const [previewFile, setPreviewFile] = useState(null);
       const [toast, setToast] = useState(null);
       const [isDragging, setIsDragging] = useState(false);
       const [fuzzyMatch, setFuzzyMatch] = useState(true);
       const [incrementalMode, setIncrementalMode] = useState(true);
-      const [showDeps, setShowDeps] = useState(false);
-      const [dragIndex, setDragIndex] = useState(null);
-      const [dropIndex, setDropIndex] = useState(null);
-      const [showShortcuts, setShowShortcuts] = useState(false);
-      const [showTemplates, setShowTemplates] = useState(false);
+      const [breakpointIndex, setBreakpointIndex] = useState(0);
+      const [showReverseModal, setShowReverseModal] = useState(false);
       
       const patches = patchHistory.current;
       const files = fileHistory.current;
@@ -1497,6 +1553,7 @@
       const setPatches = useCallback((newPatches) => {
         const result = typeof newPatches === 'function' ? newPatches(patches) : newPatches;
         patchHistory.push(result);
+        setBreakpointIndex(result.length - 1);
       }, [patches, patchHistory]);
       
       const setFiles = useCallback((newFiles) => {
@@ -1508,94 +1565,31 @@
       
       // Keyboard shortcuts
       useKeyboardShortcuts({
-        undo: () => {
-          if (patchHistory.canUndo) { patchHistory.undo(); showToast('撤销', 'info'); }
-          if (fileHistory.canUndo) fileHistory.undo();
-        },
-        redo: () => {
-          if (patchHistory.canRedo) { patchHistory.redo(); showToast('重做', 'info'); }
-          if (fileHistory.canRedo) fileHistory.redo();
-        },
-        parse: () => {
-          if (activeTab === 'input' && patchText.trim()) handleParse();
-        },
-        prevPatch: () => {
-          if (patches.length > 0 && activePatchIndex > 0) {
-            const newIndex = activePatchIndex - 1;
-            setActivePatchIndex(newIndex);
-            setExpandedPatch(patches[newIndex].id);
-            setActiveTab('patches');
-          }
-        },
-        nextPatch: () => {
-          if (patches.length > 0 && activePatchIndex < patches.length - 1) {
-            const newIndex = activePatchIndex + 1;
-            setActivePatchIndex(newIndex);
-            setExpandedPatch(patches[newIndex].id);
-            setActiveTab('patches');
-          }
-        },
-        escape: () => {
-          setShowShortcuts(false);
-          setShowTemplates(false);
-        },
-        newPatch: () => setShowTemplates(true),
-        showHelp: () => setShowShortcuts(true),
+        undo: () => { if (patchHistory.canUndo) { patchHistory.undo(); showToast('撤销', 'info'); } },
+        redo: () => { if (patchHistory.canRedo) { patchHistory.redo(); showToast('重做', 'info'); } },
+        parse: () => { if (activeTab === 'input' && patchText.trim()) handleParse(); },
+        escape: () => setShowReverseModal(false),
       });
       
-      // Drag and Drop handlers
-      const handleDragStart = useCallback((e, index) => {
-        setDragIndex(index);
-        e.dataTransfer.effectAllowed = 'move';
-      }, []);
+      // Conflict detection
+      const conflicts = useMemo(() => detectConflicts(patches, files, fuzzyMatch), [patches, files, fuzzyMatch]);
       
-      const handleDragOver = useCallback((e, index) => {
-        e.preventDefault();
-        setDropIndex(index);
-      }, []);
+      // Breakpoint state
+      const breakpointState = useMemo(() => {
+        return computeBreakpointState(patches, files, fuzzyMatch, breakpointIndex);
+      }, [patches, files, fuzzyMatch, breakpointIndex]);
       
-      const handlePatchDrop = useCallback((e, toIndex) => {
-        e.preventDefault();
-        if (dragIndex !== null && dragIndex !== toIndex) {
-          setPatches(prev => {
-            const newPatches = [...prev];
-            const [removed] = newPatches.splice(dragIndex, 1);
-            newPatches.splice(toIndex, 0, removed);
-            return newPatches;
-          });
-          showToast(`补丁 #${dragIndex + 1} 移动到 #${toIndex + 1}`, 'success');
-        }
-        setDragIndex(null);
-        setDropIndex(null);
-      }, [dragIndex, setPatches]);
-      
-      // Move patch up/down
-      const movePatch = useCallback((index, direction) => {
-        const newIndex = index + direction;
-        if (newIndex < 0 || newIndex >= patches.length) return;
-        
-        setPatches(prev => {
-          const newPatches = [...prev];
-          [newPatches[index], newPatches[newIndex]] = [newPatches[newIndex], newPatches[index]];
-          return newPatches;
-        });
-        setActivePatchIndex(newIndex);
-        showToast(`补丁 #${index + 1} ${direction < 0 ? '上移' : '下移'}`, 'success');
-      }, [patches.length, setPatches]);
-      
-      // Accumulated contents calculation
+      // Accumulated contents
       const accumulatedContents = useMemo(() => {
         if (!incrementalMode) return {};
         
         const result = {};
-        const fileContents = {};
+        const fileContents = { ...files };
         
         patches.forEach((patch) => {
-          const fileName = patch.file;
-          const shortName = fileName.split('/').pop();
-          const originalContent = files[fileName] || files[shortName] || '';
+          if (!patch.enabled) return;
           
-          if (!fileContents[fileName]) fileContents[fileName] = originalContent;
+          const fileName = patch.file;
           
           if (patch.operation === 'CREATE') {
             result[patch.id] = '';
@@ -1603,24 +1597,20 @@
             return;
           }
           
-          result[patch.id] = fileContents[fileName];
+          result[patch.id] = fileContents[fileName] || '';
           
-          const applyResult = simulateApply(fileContents[fileName], patch, fuzzyMatch, patch.selectedMatchIndex);
+          const applyResult = simulateApply(fileContents[fileName] || '', patch, fuzzyMatch, patch.selectedMatchIndex);
           if (applyResult.success) fileContents[fileName] = applyResult.result;
         });
         
         return result;
       }, [patches, files, fuzzyMatch, incrementalMode]);
       
-      // Dependencies
-      const dependencies = useMemo(() => analyzeDependencies(patches, files, fuzzyMatch), [patches, files, fuzzyMatch]);
-      
       const handleParse = useCallback(() => {
         const parsed = parseFIUP(patchText);
         setPatches(parsed);
         if (parsed.length > 0) {
           setExpandedPatch(parsed[0].id);
-          setActivePatchIndex(0);
           setActiveTab('patches');
           showToast(`成功解析 ${parsed.length} 个补丁`, 'success');
         } else {
@@ -1628,25 +1618,25 @@
         }
       }, [patchText, setPatches]);
       
-      // Handle template selection
-      const handleTemplateSelect = useCallback((template) => {
-        const newPatch = {
-          id: crypto.randomUUID(),
-          file: 'path/to/file.py',
-          operation: template.operation,
-          anchor: template.template.anchor,
-          content: template.template.content,
-          raw: '',
-          selectedMatchIndex: null
-        };
-        newPatch.raw = generateRaw(newPatch);
-        
-        setPatches(prev => [...prev, newPatch]);
-        setExpandedPatch(newPatch.id);
-        setActivePatchIndex(patches.length);
+      const handleMergePatches = useCallback(() => {
+        if (patches.length < 2) {
+          showToast('至少需要2个补丁才能合并', 'warning');
+          return;
+        }
+        const merged = mergePatches(patches);
+        if (merged.length === patches.length) {
+          showToast('没有可合并的补丁', 'info');
+        } else {
+          setPatches(merged);
+          showToast(`已合并: ${patches.length} → ${merged.length} 个补丁`, 'success');
+        }
+      }, [patches, setPatches]);
+      
+      const handleReverseGenerate = useCallback((newPatches) => {
+        setPatches([...patches, ...newPatches]);
+        showToast(`生成了 ${newPatches.length} 个补丁`, 'success');
         setActiveTab('patches');
-        showToast(`已添加模板: ${template.name}`, 'success');
-      }, [patches.length, setPatches]);
+      }, [patches, setPatches]);
       
       // File upload handlers
       const handleFileUpload = useCallback(async (e) => {
@@ -1672,7 +1662,7 @@
               await Promise.all(promises);
               showToast(`从 ${file.name} 解压 ${Object.keys(newFiles).length} 个文件`, 'success');
             } catch (err) {
-              showToast(`解压失败: ${err.message}`, 'error');
+              showToast(`解压失败`, 'error');
             }
           } else {
             const content = await file.text();
@@ -1709,9 +1699,7 @@
                     zip.forEach((relativePath, zipEntry) => {
                       if (!zipEntry.dir && !relativePath.startsWith('__MACOSX')) {
                         promises.push(
-                          zipEntry.async('string').then(content => {
-                            newFiles[relativePath] = content;
-                          }).catch(() => {})
+                          zipEntry.async('string').then(content => { newFiles[relativePath] = content; }).catch(() => {})
                         );
                       }
                     });
@@ -1728,9 +1716,7 @@
             const reader = entry.createReader();
             return new Promise((resolve) => {
               reader.readEntries(async (entries) => {
-                for (const e of entries) {
-                  await processEntry(e, path + entry.name + '/');
-                }
+                for (const e of entries) await processEntry(e, path + entry.name + '/');
                 resolve();
               });
             });
@@ -1739,9 +1725,7 @@
         
         for (const item of items) {
           const entry = item.webkitGetAsEntry?.();
-          if (entry) {
-            await processEntry(entry);
-          }
+          if (entry) await processEntry(entry);
         }
         
         if (Object.keys(newFiles).length > 0) {
@@ -1750,81 +1734,37 @@
         }
       }, [setFiles]);
 
-      const handleDeleteFile = useCallback((fileName) => {
-        setFiles(prev => {
-          const newFiles = { ...prev };
-          delete newFiles[fileName];
-          return newFiles;
+      const movePatch = useCallback((index, direction) => {
+        const newIndex = index + direction;
+        if (newIndex < 0 || newIndex >= patches.length) return;
+        
+        setPatches(prev => {
+          const newPatches = [...prev];
+          [newPatches[index], newPatches[newIndex]] = [newPatches[newIndex], newPatches[index]];
+          return newPatches;
         });
-        showToast(`已移除: ${fileName}`, 'info');
-      }, [setFiles]);
-      
-      const handleDeletePatch = useCallback((id) => {
-        setPatches(prev => prev.filter(p => p.id !== id));
-      }, [setPatches]);
-
-      const handleUpdatePatch = useCallback((updatedPatch) => {
-        setPatches(prev => prev.map(p => p.id === updatedPatch.id ? updatedPatch : p));
-      }, [setPatches]);
+      }, [patches.length, setPatches]);
       
       const handlePreview = useCallback((fileName) => {
-        const filePatches = patches.filter(p => p.file === fileName || p.file.endsWith('/' + fileName) || fileName.endsWith(p.file));
         const originalContent = files[fileName] || '';
-        let content = originalContent;
-        
-        for (const patch of filePatches) {
-          const result = simulateApply(content, patch, fuzzyMatch, patch.selectedMatchIndex);
-          if (result.success) content = result.result;
+        const modifiedContent = breakpointState.fileContents[fileName] || originalContent;
+        setPreviewFile({ name: fileName, original: originalContent, modified: modifiedContent });
+      }, [files, breakpointState]);
+
+      const handlePreviewBreakpoint = useCallback((bpIndex) => {
+        const state = computeBreakpointState(patches, files, fuzzyMatch, bpIndex);
+        const affectedFiles = Object.keys(state.states);
+        if (affectedFiles.length > 0) {
+          const fileName = affectedFiles[0];
+          setPreviewFile({
+            name: fileName,
+            original: files[fileName] || '',
+            modified: state.fileContents[fileName] || ''
+          });
+          setActiveTab('preview');
         }
-        
-        setPreviewFile({ name: fileName, original: originalContent, modified: content });
       }, [patches, files, fuzzyMatch]);
 
-      const handleApplyAndDownload = useCallback((fileName) => {
-        const filePatches = patches.filter(p => p.file === fileName || p.file.endsWith('/' + fileName) || fileName.endsWith(p.file));
-        
-        const createPatch = filePatches.find(p => p.operation === 'CREATE');
-        if (createPatch) {
-          const blob = new Blob([createPatch.content], { type: 'text/plain' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = fileName.split('/').pop();
-          a.click();
-          URL.revokeObjectURL(url);
-          showToast(`已导出: ${fileName}`, 'success');
-          return;
-        }
-        
-        const originalContent = files[fileName] || Object.entries(files).find(([k]) => fileName.endsWith(k))?.[1] || '';
-        if (!originalContent) {
-          showToast(`请先上传文件: ${fileName}`, 'error');
-          return;
-        }
-        
-        let content = originalContent;
-        let successCount = 0;
-        
-        for (const patch of filePatches) {
-          const result = simulateApply(content, patch, fuzzyMatch, patch.selectedMatchIndex);
-          if (result.success) { content = result.result; successCount++; }
-        }
-        
-        if (successCount === 0) {
-          showToast('没有成功应用的补丁', 'error');
-          return;
-        }
-        
-        const blob = new Blob([content], { type: 'text/plain' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = fileName.split('/').pop();
-        a.click();
-        URL.revokeObjectURL(url);
-        showToast(`已导出 (${successCount}/${filePatches.length} 成功)`, 'success');
-      }, [patches, files, fuzzyMatch]);
-      
       const handleCopyPatches = useCallback(() => {
         navigator.clipboard.writeText(patches.map(p => p.raw).join('\n\n'));
         showToast('已复制', 'success');
@@ -1845,91 +1785,102 @@
       const stats = useMemo(() => {
         const byOp = { REPLACE: 0, INSERT_AFTER: 0, INSERT_BEFORE: 0, DELETE: 0, CREATE: 0 };
         patches.forEach(p => { if (byOp.hasOwnProperty(p.operation)) byOp[p.operation]++; });
-        return { byOp, total: patches.length };
+        return { byOp, total: patches.length, enabled: patches.filter(p => p.enabled).length };
       }, [patches]);
 
-      const createFiles = useMemo(() => patches.filter(p => p.operation === 'CREATE').map(p => p.file), [patches]);
-      
-      // Match files with patches
       const matchedFiles = useMemo(() => {
         const matched = {};
         Object.keys(files).forEach(fileName => {
           const patchCount = patches.filter(p => 
-            p.file === fileName || 
-            p.file.endsWith('/' + fileName) || 
-            fileName.endsWith(p.file) ||
-            fileName.endsWith('/' + p.file)
+            p.file === fileName || p.file.endsWith('/' + fileName) || fileName.endsWith(p.file)
           ).length;
           if (patchCount > 0) matched[fileName] = patchCount;
         });
         return matched;
       }, [files, patches]);
 
+      const conflictPatchIds = useMemo(() => {
+        const ids = new Set();
+        conflicts.forEach(c => c.patches.forEach(idx => ids.add(patches[idx]?.id)));
+        return ids;
+      }, [conflicts, patches]);
+
       return (
         <div 
-          className={`min-h-screen bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 text-white ${isDragging ? 'ring-2 ring-inset ring-violet-500' : ''}`}
+          className={`min-h-screen bg-gray-950 text-white ${isDragging ? 'ring-2 ring-inset ring-accent-500' : ''}`}
           onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
           onDragLeave={(e) => { e.preventDefault(); setIsDragging(false); }}
           onDrop={handleFileDrop}
         >
           {isDragging && (
-            <div className="fixed inset-0 bg-violet-500/10 backdrop-blur-sm z-50 flex items-center justify-center pointer-events-none">
-              <div className="bg-gray-900/90 border-2 border-dashed border-violet-500 rounded-2xl p-12 text-center">
-                <div className="flex justify-center gap-4 mb-4 text-violet-400">
+            <div className="fixed inset-0 bg-accent-500/10 backdrop-blur-sm z-50 flex items-center justify-center pointer-events-none">
+              <div className="bg-gray-900/90 border-2 border-dashed border-accent-500 rounded-2xl p-12 text-center">
+                <div className="flex justify-center gap-4 mb-4 text-accent-400">
                   <Icons.Upload />
                   <Icons.Folder />
                   <Icons.Archive />
                 </div>
-                <p className="text-xl font-medium text-white">释放文件以上传</p>
-                <p className="text-gray-400 text-sm mt-2">支持文件、文件夹、ZIP压缩包</p>
+                <p className="text-xl font-medium">释放文件以上传</p>
               </div>
             </div>
           )}
 
-          {/* Modals */}
-          {showShortcuts && <ShortcutsModal onClose={() => setShowShortcuts(false)} />}
-          {showTemplates && <TemplateSelector onSelect={handleTemplateSelect} onClose={() => setShowTemplates(false)} />}
+          {showReverseModal && (
+            <ReverseGenerateModal
+              onClose={() => setShowReverseModal(false)}
+              onGenerate={handleReverseGenerate}
+              files={files}
+            />
+          )}
 
-          <header className="border-b border-gray-800/50 backdrop-blur-sm bg-gray-900/30 sticky top-0 z-10">
+          <header className="border-b border-gray-800/50 glass sticky top-0 z-10">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center">
-                  <Icons.Code size={18} />
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-accent-500 via-violet-500 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-accent-500/20">
+                  <Icons.Code size={20} />
                 </div>
                 <div>
-                  <h1 className="text-base font-semibold">FIUP Tool v3.5</h1>
-                  <p className="text-xs text-gray-500 hidden sm:block">增强版 · 语法高亮 · 行内Diff</p>
+                  <h1 className="text-base font-semibold bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">FIUP Tool v4.0</h1>
+                  <p className="text-xs text-gray-500">专业版 · 冲突检测 · 逆向生成 · 正则锚点</p>
                 </div>
               </div>
               
               <div className="flex items-center gap-2">
-                {/* Undo/Redo */}
-                <div className="flex items-center gap-1 mr-2">
-                  <button
-                    onClick={() => { patchHistory.undo(); fileHistory.undo(); showToast('撤销', 'info'); }}
-                    disabled={!patchHistory.canUndo}
-                    className="p-2 rounded-lg hover:bg-gray-800 text-gray-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
-                    title="撤销 (Ctrl+Z)"
-                  >
-                    <Icons.Undo />
-                  </button>
-                  <button
-                    onClick={() => { patchHistory.redo(); fileHistory.redo(); showToast('重做', 'info'); }}
-                    disabled={!patchHistory.canRedo}
-                    className="p-2 rounded-lg hover:bg-gray-800 text-gray-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
-                    title="重做 (Ctrl+Shift+Z)"
-                  >
-                    <Icons.Redo />
-                  </button>
-                </div>
+                <button
+                  onClick={() => { patchHistory.undo(); showToast('撤销', 'info'); }}
+                  disabled={!patchHistory.canUndo}
+                  className="p-2 rounded-lg hover:bg-gray-800 text-gray-400 hover:text-white disabled:opacity-30"
+                  title="撤销"
+                >
+                  <Icons.Undo />
+                </button>
+                <button
+                  onClick={() => { patchHistory.redo(); showToast('重做', 'info'); }}
+                  disabled={!patchHistory.canRedo}
+                  className="p-2 rounded-lg hover:bg-gray-800 text-gray-400 hover:text-white disabled:opacity-30"
+                  title="重做"
+                >
+                  <Icons.Redo />
+                </button>
+                
+                <div className="w-px h-6 bg-gray-700 mx-1" />
                 
                 <button
-                  onClick={() => setShowTemplates(true)}
-                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-gradient-to-r from-violet-500/20 to-fuchsia-500/20 text-violet-300 border border-violet-500/30 hover:border-violet-400/50 transition-all"
-                  title="补丁模板 (Ctrl+N)"
+                  onClick={() => setShowReverseModal(true)}
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium feature-badge text-accent-300 hover:bg-accent-500/20 transition-all"
+                  title="逆向生成"
                 >
-                  <Icons.Template />
-                  <span className="hidden sm:inline">模板</span>
+                  <Icons.GitCompare />
+                  <span className="hidden sm:inline">逆向生成</span>
+                </button>
+                
+                <button
+                  onClick={handleMergePatches}
+                  className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium feature-badge text-violet-300 hover:bg-violet-500/20 transition-all"
+                  title="合并补丁"
+                >
+                  <Icons.GitMerge />
+                  <span className="hidden sm:inline">合并</span>
                 </button>
                 
                 <button
@@ -1940,8 +1891,8 @@
                   title="增量模式"
                 >
                   <Icons.Layers />
-                  <span className="hidden sm:inline">增量</span>
                 </button>
+                
                 <button
                   onClick={() => setFuzzyMatch(!fuzzyMatch)}
                   className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
@@ -1950,25 +1901,8 @@
                   title="宽松匹配"
                 >
                   <Icons.Zap />
-                  <span className="hidden sm:inline">宽松</span>
                 </button>
-                <button
-                  onClick={() => setShowDeps(!showDeps)}
-                  className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
-                    showDeps ? 'bg-indigo-500/20 text-indigo-400 border border-indigo-500/30' : 'bg-gray-800/50 text-gray-400 border border-gray-700'
-                  }`}
-                  title="依赖视图"
-                >
-                  <Icons.Network />
-                  <span className="hidden sm:inline">依赖</span>
-                </button>
-                <button
-                  onClick={() => setShowShortcuts(true)}
-                  className="p-2 rounded-lg hover:bg-gray-800 text-gray-400 hover:text-white"
-                  title="快捷键 (?)"
-                >
-                  <Icons.Keyboard />
-                </button>
+                
                 <a href="https://github.com/Thankyou-Cheems/FIUP" target="_blank" className="p-2 rounded-lg hover:bg-gray-800 text-gray-400 hover:text-white">
                   <Icons.Github />
                 </a>
@@ -1982,23 +1916,23 @@
               <div className="lg:w-72 xl:w-80 flex-shrink-0">
                 <div className="lg:sticky lg:top-20 space-y-4">
                   {/* File Upload */}
-                  <div className="bg-gray-800/30 rounded-xl border border-gray-700/50 p-4">
+                  <div className="glass rounded-xl p-4">
                     <div className="text-sm font-medium text-gray-300 mb-3 flex items-center gap-2">
                       <Icons.Upload />
                       上传文件
                     </div>
                     <div className="grid grid-cols-3 gap-2">
-                      <label className="flex flex-col items-center gap-1 p-3 rounded-lg border border-dashed border-gray-600 hover:border-gray-500 cursor-pointer transition-colors">
+                      <label className="flex flex-col items-center gap-1 p-3 rounded-lg border border-dashed border-gray-700 hover:border-accent-500/50 cursor-pointer transition-colors">
                         <Icons.FileText />
                         <span className="text-xs text-gray-400">文件</span>
                         <input type="file" multiple className="hidden" onChange={handleFileUpload} />
                       </label>
-                      <label className="flex flex-col items-center gap-1 p-3 rounded-lg border border-dashed border-gray-600 hover:border-gray-500 cursor-pointer transition-colors">
+                      <label className="flex flex-col items-center gap-1 p-3 rounded-lg border border-dashed border-gray-700 hover:border-accent-500/50 cursor-pointer transition-colors">
                         <Icons.Folder />
                         <span className="text-xs text-gray-400">文件夹</span>
                         <input type="file" webkitdirectory="" className="hidden" onChange={handleFileUpload} />
                       </label>
-                      <label className="flex flex-col items-center gap-1 p-3 rounded-lg border border-dashed border-gray-600 hover:border-gray-500 cursor-pointer transition-colors">
+                      <label className="flex flex-col items-center gap-1 p-3 rounded-lg border border-dashed border-gray-700 hover:border-accent-500/50 cursor-pointer transition-colors">
                         <Icons.Archive />
                         <span className="text-xs text-gray-400">ZIP</span>
                         <input type="file" accept=".zip" className="hidden" onChange={handleFileUpload} />
@@ -2007,8 +1941,8 @@
                   </div>
 
                   {/* File List */}
-                  <div className="bg-gray-800/30 rounded-xl border border-gray-700/50 overflow-hidden">
-                    <div className="flex items-center justify-between px-4 py-3 border-b border-gray-700/50">
+                  <div className="glass rounded-xl overflow-hidden">
+                    <div className="flex items-center justify-between px-4 py-3 border-b border-gray-800">
                       <h3 className="text-sm font-medium text-gray-300">文件 ({Object.keys(files).length})</h3>
                       {Object.keys(files).length > 0 && (
                         <button onClick={() => { setFiles({}); showToast('已清空', 'info'); }} className="text-xs text-gray-500 hover:text-red-400">清空</button>
@@ -2019,51 +1953,44 @@
                         <div className="px-4 py-6 text-center text-gray-600 text-sm">暂无文件</div>
                       ) : (
                         <div className="p-2 space-y-1">
-                          {Object.entries(files).slice(0, 20).map(([name, content]) => {
+                          {Object.entries(files).slice(0, 15).map(([name]) => {
                             const patchCount = matchedFiles[name] || 0;
                             return (
-                              <div key={name} className="flex items-center gap-2 p-2 rounded-lg group hover:bg-gray-700/30 text-xs">
+                              <div key={name} className="flex items-center gap-2 p-2 rounded-lg group hover:bg-gray-800/50 text-xs">
                                 <Icons.FileText />
                                 <span className="flex-1 truncate text-gray-300 font-mono" title={name}>{name}</span>
-                                {patchCount > 0 && <span className="px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-400">{patchCount}</span>}
-                                <button onClick={() => handleDeleteFile(name)} className="p-1 rounded opacity-0 group-hover:opacity-100 hover:bg-red-500/20 text-gray-500 hover:text-red-400">
-                                  <Icons.X />
-                                </button>
+                                {patchCount > 0 && <span className="px-1.5 py-0.5 rounded bg-accent-500/20 text-accent-400">{patchCount}</span>}
                               </div>
                             );
                           })}
-                          {Object.keys(files).length > 20 && (
-                            <div className="text-xs text-gray-500 text-center py-2">
-                              还有 {Object.keys(files).length - 20} 个文件...
-                            </div>
-                          )}
                         </div>
                       )}
                     </div>
                   </div>
 
-                  {/* Quick Actions */}
-                  {patches.length > 0 && Object.keys(matchedFiles).length > 0 && (
-                    <div className="bg-gradient-to-br from-violet-500/10 to-fuchsia-500/10 rounded-xl border border-violet-500/20 p-3">
-                      <div className="text-xs font-medium text-gray-400 mb-2">一键应用</div>
-                      <div className="space-y-1">
-                        {Object.entries(matchedFiles).slice(0, 5).map(([fileName, count]) => (
-                          <button key={fileName} onClick={() => handleApplyAndDownload(fileName)} className="w-full flex items-center gap-2 px-3 py-2 rounded-lg bg-violet-500/20 hover:bg-violet-500/30 text-violet-300 text-xs font-medium text-left">
-                            <Icons.Download />
-                            <span className="flex-1 truncate">{fileName.split('/').pop()}</span>
-                            <span className="text-violet-400">{count}</span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
+                  {/* Breakpoint Slider */}
+                  {patches.length > 1 && (
+                    <BreakpointSlider
+                      patches={patches}
+                      value={breakpointIndex}
+                      onChange={setBreakpointIndex}
+                      onPreview={handlePreviewBreakpoint}
+                    />
                   )}
-                  
-                  {/* Shortcut hints */}
-                  <div className="bg-gray-800/20 rounded-xl border border-gray-700/30 p-3">
-                    <div className="text-xs text-gray-500 space-y-1">
-                      <div className="flex justify-between"><span>撤销/重做</span><span><span className="kbd">Ctrl</span>+<span className="kbd">Z</span></span></div>
-                      <div className="flex justify-between"><span>切换补丁</span><span><span className="kbd">Alt</span>+<span className="kbd">↑↓</span></span></div>
-                      <div className="flex justify-between"><span>更多快捷键</span><span><span className="kbd">?</span></span></div>
+
+                  {/* Feature badges */}
+                  <div className="grid grid-cols-2 gap-2 text-xs">
+                    <div className="feature-badge rounded-lg p-2 text-center text-accent-300">
+                      <Icons.AlertOctagon /> 冲突检测
+                    </div>
+                    <div className="feature-badge rounded-lg p-2 text-center text-violet-300">
+                      <Icons.GitMerge /> 补丁合并
+                    </div>
+                    <div className="feature-badge rounded-lg p-2 text-center text-fuchsia-300">
+                      <Icons.Regex /> 正则锚点
+                    </div>
+                    <div className="feature-badge rounded-lg p-2 text-center text-amber-300">
+                      <Icons.Filter /> 条件应用
                     </div>
                   </div>
                 </div>
@@ -2071,7 +1998,7 @@
 
               {/* Main Content */}
               <div className="flex-1 min-w-0">
-                <div className="flex gap-1 p-1 bg-gray-800/50 rounded-xl mb-4 w-fit">
+                <div className="flex gap-1 p-1 glass rounded-xl mb-4 w-fit">
                   {[
                     { id: 'input', label: '输入', icon: Icons.FileText },
                     { id: 'patches', label: `补丁 (${stats.total})`, icon: Icons.Code },
@@ -2080,8 +2007,10 @@
                     <button
                       key={tab.id}
                       onClick={() => setActiveTab(tab.id)}
-                      className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-all ${
-                        activeTab === tab.id ? 'bg-violet-500 text-white' : 'text-gray-400 hover:text-white hover:bg-gray-700/50'
+                      className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+                        activeTab === tab.id 
+                          ? 'bg-gradient-to-r from-accent-500 to-violet-500 text-white shadow-lg' 
+                          : 'text-gray-400 hover:text-white hover:bg-gray-800/50'
                       }`}
                     >
                       <tab.icon />
@@ -2090,73 +2019,53 @@
                   ))}
                 </div>
 
-                {/* Dependency Graph */}
-                {showDeps && patches.length > 0 && (
-                  <div className="mb-4">
-                    <DependencyGraph 
-                      patches={patches} 
-                      dependencies={dependencies}
-                      onPatchClick={(id) => { 
-                        setExpandedPatch(id); 
-                        setActivePatchIndex(patches.findIndex(p => p.id === id));
-                        setActiveTab('patches'); 
-                      }}
-                    />
-                  </div>
+                {/* Conflict Panel */}
+                {conflicts.length > 0 && activeTab === 'patches' && (
+                  <ConflictPanel 
+                    conflicts={conflicts} 
+                    patches={patches}
+                    onJumpToPatch={(id) => { setExpandedPatch(id); }}
+                  />
                 )}
             
                 {activeTab === 'input' && (
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
                       <h2 className="text-lg font-medium">输入 FIUP 补丁</h2>
-                      <div className="flex items-center gap-2">
-                        <button
-                          onClick={() => setShowTemplates(true)}
-                          className="flex items-center gap-2 px-3 py-2 rounded-lg bg-gray-700/50 hover:bg-gray-700 text-gray-300 text-sm"
-                        >
-                          <Icons.Plus /> 从模板新建
-                        </button>
-                        <button
-                          onClick={handleParse}
-                          disabled={!patchText.trim()}
-                          className="flex items-center gap-2 px-4 py-2 rounded-lg bg-violet-500 hover:bg-violet-600 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-sm"
-                        >
-                          <Icons.Play /> 解析 <span className="kbd text-[10px] ml-1">Ctrl+Enter</span>
-                        </button>
-                      </div>
+                      <button
+                        onClick={handleParse}
+                        disabled={!patchText.trim()}
+                        className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-accent-500 to-violet-500 hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed font-medium text-sm shadow-lg shadow-accent-500/20"
+                      >
+                        <Icons.Play /> 解析
+                      </button>
                     </div>
                     
                     <textarea
                       value={patchText}
                       onChange={(e) => setPatchText(e.target.value)}
-                      placeholder="粘贴 FIUP 补丁内容..."
-                      className="w-full h-72 bg-gray-900/50 border border-gray-700/50 rounded-xl p-4 font-mono text-sm text-gray-300 placeholder-gray-600 focus:outline-none focus:border-violet-500/50 resize-none"
+                      placeholder="粘贴 FIUP 补丁内容...&#10;&#10;支持新特性:&#10;[REGEX]: true  - 启用正则匹配&#10;[CONDITION]: contains: xxx  - 条件应用"
+                      className="w-full h-80 bg-gray-900/50 border border-gray-700/50 rounded-xl p-4 font-mono text-sm text-gray-300 placeholder-gray-600 focus:outline-none focus:border-accent-500/50 resize-none"
                     />
-                    
-                    <div className="text-xs text-gray-500 flex flex-wrap gap-4">
-                      <span>✓ 语法高亮</span>
-                      <span>✓ 行内Diff</span>
-                      <span>✓ 智能锚点建议</span>
-                      <span>✓ 补丁模板</span>
-                      <span>✓ 键盘快捷键</span>
-                    </div>
                   </div>
                 )}
             
                 {activeTab === 'patches' && (
                   <div className="space-y-3">
                     {stats.total > 0 && (
-                      <div className="flex items-center gap-4 p-3 bg-gray-800/30 rounded-xl text-sm">
+                      <div className="flex items-center gap-4 p-3 glass rounded-xl text-sm">
                         <div className="flex items-center gap-4 flex-1 flex-wrap">
                           {Object.entries(stats.byOp).map(([op, count]) => count > 0 && (
                             <div key={op} className="flex items-center gap-2">
-                              <span className={`w-2 h-2 rounded-full ${opColors[op]?.text.replace('text-', 'bg-')}`} />
+                              <span className={`w-2 h-2 rounded-full bg-gradient-to-r ${opColors[op]?.gradient}`} />
                               <span className="text-gray-400">{op}</span>
                               <span className="font-medium">{count}</span>
                             </div>
                           ))}
+                          <div className="text-gray-500">|</div>
+                          <div className="text-gray-400">启用: {stats.enabled}/{stats.total}</div>
                         </div>
-                        <button onClick={handleCopyPatches} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-700 hover:bg-gray-600 text-xs">
+                        <button onClick={handleCopyPatches} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-800 hover:bg-gray-700 text-xs">
                           <Icons.Copy /> 复制
                         </button>
                       </div>
@@ -2167,10 +2076,10 @@
                         <div className="mx-auto mb-4 opacity-30"><Icons.Code size={48} /></div>
                         <p className="mb-4">暂无补丁</p>
                         <button
-                          onClick={() => setShowTemplates(true)}
-                          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-violet-500/20 hover:bg-violet-500/30 text-violet-300 text-sm"
+                          onClick={() => setShowReverseModal(true)}
+                          className="inline-flex items-center gap-2 px-4 py-2 rounded-lg feature-badge text-accent-300 text-sm hover:bg-accent-500/20"
                         >
-                          <Icons.Template /> 从模板创建
+                          <Icons.GitCompare /> 从文件对比生成
                         </button>
                       </div>
                     ) : (
@@ -2181,12 +2090,9 @@
                             patch={patch}
                             index={index}
                             expanded={expandedPatch === patch.id}
-                            onToggle={() => { 
-                              setExpandedPatch(expandedPatch === patch.id ? null : patch.id);
-                              setActivePatchIndex(index);
-                            }}
-                            onDelete={() => handleDeletePatch(patch.id)}
-                            onUpdate={handleUpdatePatch}
+                            onToggle={() => setExpandedPatch(expandedPatch === patch.id ? null : patch.id)}
+                            onDelete={() => setPatches(prev => prev.filter(p => p.id !== patch.id))}
+                            onUpdate={(updated) => setPatches(prev => prev.map(p => p.id === updated.id ? updated : p))}
                             onMoveUp={() => movePatch(index, -1)}
                             onMoveDown={() => movePatch(index, 1)}
                             canMoveUp={index > 0}
@@ -2194,12 +2100,7 @@
                             fileContent={files[patch.file] || Object.entries(files).find(([k]) => patch.file.endsWith(k) || k.endsWith(patch.file))?.[1]}
                             accumulatedContent={incrementalMode ? accumulatedContents[patch.id] : null}
                             fuzzyMatch={fuzzyMatch}
-                            onDragStart={handleDragStart}
-                            onDragOver={handleDragOver}
-                            onDrop={handlePatchDrop}
-                            isDragging={dragIndex === index}
-                            isDropTarget={dropIndex === index && dragIndex !== index}
-                            isActive={activePatchIndex === index}
+                            hasConflict={conflictPatchIds.has(patch.id)}
                           />
                         ))}
                       </div>
@@ -2212,14 +2113,14 @@
                     <div className="flex items-center gap-4">
                       <h2 className="text-lg font-medium">预览变更</h2>
                       {previewFile && (
-                        <button onClick={handleExport} className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-green-500/20 hover:bg-green-500/30 text-green-400 text-sm ml-auto">
+                        <button onClick={handleExport} className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-400 text-sm ml-auto">
                           <Icons.Download /> 导出
                         </button>
                       )}
                     </div>
                     
                     <div className="flex flex-wrap gap-2">
-                      {Object.keys(files).length === 0 ? (
+                      {Object.keys(matchedFiles).length === 0 && Object.keys(files).length === 0 ? (
                         <div className="w-full text-center py-8 border-2 border-dashed border-gray-700 rounded-xl text-gray-400">
                           请先上传文件
                         </div>
@@ -2228,33 +2129,26 @@
                           <button
                             key={name}
                             onClick={() => handlePreview(name)}
-                            className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-sm ${
-                              previewFile?.name === name ? 'bg-violet-500/20 border-violet-500/50 text-violet-300' : 'bg-gray-800/50 border-gray-700/50 hover:border-gray-600 text-gray-300'
+                            className={`flex items-center gap-2 px-3 py-2 rounded-lg border text-sm transition-all ${
+                              previewFile?.name === name 
+                                ? 'bg-accent-500/20 border-accent-500/50 text-accent-300' 
+                                : 'bg-gray-800/50 border-gray-700/50 hover:border-gray-600 text-gray-300'
                             }`}
                           >
                             <Icons.FileText />
                             {name.split('/').pop()}
-                            <span className="px-1.5 py-0.5 rounded bg-violet-500/30 text-xs">{matchedFiles[name]}</span>
+                            <span className="px-1.5 py-0.5 rounded bg-accent-500/30 text-xs">{matchedFiles[name]}</span>
                           </button>
                         ))
                       )}
                     </div>
                     
                     {previewFile && (
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between">
-                          <h3 className="text-sm font-medium text-gray-400">{previewFile.name}</h3>
-                          <button onClick={() => handlePreview(previewFile.name)} className="flex items-center gap-1 text-xs text-gray-500 hover:text-gray-300">
-                            <Icons.RefreshCw /> 刷新
-                          </button>
-                        </div>
-                        <DiffView 
-                          original={previewFile.original} 
-                          modified={previewFile.modified} 
-                          fileName={previewFile.name}
-                          showInlineDiff={true}
-                        />
-                      </div>
+                      <DiffView 
+                        original={previewFile.original} 
+                        modified={previewFile.modified} 
+                        fileName={previewFile.name}
+                      />
                     )}
                   </div>
                 )}
@@ -2264,8 +2158,8 @@
           
           <footer className="border-t border-gray-800/50 mt-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between text-xs text-gray-500">
-              <span>FIUP Tool v3.5</span>
-              <span className="hidden sm:inline">语法高亮 · 行内Diff · 智能建议 · 补丁模板 · 键盘快捷键</span>
+              <span>FIUP Tool v4.0 专业版</span>
+              <span className="hidden sm:inline">冲突检测 · 补丁合并 · 逆向生成 · 正则锚点 · 条件应用 · 断点预览</span>
               <a href="https://github.com/Thankyou-Cheems" target="_blank" className="hover:text-gray-300">猹Cheems</a>
             </div>
           </footer>
