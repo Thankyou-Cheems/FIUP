@@ -1,6 +1,17 @@
 """Output helpers for CLI rendering."""
 
 import difflib
+import sys
+
+
+def _safe_stdout_text(text: str) -> str:
+    """Ensure text can be encoded by the active console."""
+    encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
+    try:
+        text.encode(encoding)
+        return text
+    except UnicodeEncodeError:
+        return text.encode(encoding, errors="replace").decode(encoding, errors="replace")
 
 
 def print_colored(text: str, color: str = "default") -> None:
@@ -17,7 +28,8 @@ def print_colored(text: str, color: str = "default") -> None:
         "default": "\033[0m",
     }
     reset = "\033[0m"
-    print(f"{colors.get(color, '')}{text}{reset}")
+    safe_text = _safe_stdout_text(text)
+    print(f"{colors.get(color, '')}{safe_text}{reset}")
 
 
 def print_diff(
@@ -63,4 +75,3 @@ def print_similar_candidates(candidates: list) -> None:
             print(f"     {line}")
         if len(fragment.split("\n")) > 5:
             print("     ...")
-

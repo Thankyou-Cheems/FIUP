@@ -96,7 +96,7 @@ class FIUPApplier:
         """Apply CREATE operation."""
         file_path = self.target_dir / patch.file
 
-        if file_path.exists() and not self.dry_run:
+        if file_path.exists():
             return ApplyResult(
                 success=False,
                 patch=patch,
@@ -193,4 +193,3 @@ class FIUPApplier:
             return response in ("y", "yes")
         except (EOFError, KeyboardInterrupt):
             return False
-
