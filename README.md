@@ -140,11 +140,22 @@ def new_func():
 
 ```
 FIUP/
-├── fiup.py           # 命令行工具（Python 3.10+）
+├── fiup.py           # 命令行入口（Python 3.10+）
+├── fiup_core/        # 核心实现（parser / matcher / applier / cli）
 ├── FIUP.md           # 协议文档（给 AI 看）
+├── tests/            # unittest 回归测试
 ├── site/
-│   └── index.html    # 在线 Web 工具
+│   ├── index.html    # 在线 Web 工具入口页面
+│   ├── app.jsx       # 前端应用逻辑（Babel/React）
+│   └── styles.css    # 前端样式
 └── README.md
+```
+
+### 开发验证
+
+```bash
+# 运行回归测试
+python -m unittest discover -s tests -v
 ```
 
 ### 常见问题
@@ -290,6 +301,26 @@ def new_func():
     return True
 <<<END>>>                  ← Patch end
 ```                        ← Code block end
+```
+
+### Project Structure
+
+```
+FIUP/
+├── fiup.py           # CLI entrypoint
+├── fiup_core/        # Core implementation (parser / matcher / applier / cli)
+├── FIUP.md           # Protocol spec for AI context
+├── tests/            # unittest regression suite
+└── site/
+    ├── index.html    # Web tool shell
+    ├── app.jsx       # Frontend app logic
+    └── styles.css    # Frontend styles
+```
+
+### Developer Check
+
+```bash
+python -m unittest discover -s tests -v
 ```
 
 ---
