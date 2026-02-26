@@ -8,6 +8,22 @@
 
 ## 中文
 
+### 2026 状态更新：Chatbox 补丁流已是兼容方案
+
+对于可以直接访问仓库的 Code Agent（如 Claude Code、Codex），**优先让 Agent 直接改文件并执行验证**，通常比 FIUP 在 chatbox 里传补丁更高效、更稳定。
+
+原因（以 Claude Code 一类 Agent 的工作方式为例）：
+
+1. **仓库感知**：先读取真实文件、目录结构和当前 diff，不依赖聊天窗口里的片段上下文。
+2. **直接变更**：通过工具链直接编辑文件并生成最小化变更，而不是让人手工复制粘贴补丁。
+3. **验证闭环**：可在同一流程中运行 `test/lint/build`，根据结果继续修复，直到可用。
+4. **提交可追溯**：按 commit 粒度组织改动，review 与回滚成本更低。
+
+**FIUP 当前定位**：当模型无法直接访问仓库（纯 chatbox / 无本地工具权限）时，FIUP 仍是可用的文本补丁兼容方案。  
+参考：  
+- https://docs.anthropic.com/en/docs/claude-code/overview  
+- https://docs.anthropic.com/en/docs/claude-code/common-workflows
+
 ### 为什么需要 FIUP？
 
 当你让 ChatGPT/Claude 修改代码时，是否遇到过这些问题：
@@ -182,6 +198,22 @@ Markdown 代码块会保留原始空格和缩进，防止 Web 界面压缩空白
 ---
 
 ## English
+
+### 2026 Status: chatbox patch flow is now a fallback
+
+When a code agent can access your repository directly (for example, Claude Code or Codex), **agent-driven file edits plus validation** are usually more effective than passing FIUP patches through a chatbox.
+
+Why this is generally better (using Claude Code style workflows as reference):
+
+1. **Repository-aware context**: reads real files, structure, and current diffs instead of relying on pasted snippets.
+2. **Direct change execution**: edits files through tools and produces concrete diffs, avoiding manual patch copy/paste.
+3. **Verification loop**: runs `test/lint/build` in the same flow and iterates on failures.
+4. **Traceable history**: changes are organized as commits that are easier to review and roll back.
+
+**Current FIUP positioning**: a compatibility protocol for environments where the model cannot access the repo directly (pure chatbox / no local tooling access).  
+Reference:  
+- https://docs.anthropic.com/en/docs/claude-code/overview  
+- https://docs.anthropic.com/en/docs/claude-code/common-workflows
 
 ### Why FIUP?
 
