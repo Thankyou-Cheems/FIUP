@@ -2,7 +2,7 @@
 
 **让 AI 修改代码不再抓狂的补丁协议**
 
-[English](#english) | [中文](#中文) | [在线工具](https://thankyou-cheems.github.io/FIUP/)
+[English](#english) | [中文](#中文) | [在线工具](https://fiup.ruikang.wang/)
 
 ---
 
@@ -55,7 +55,7 @@ pip install pyperclip
 python fiup.py -c -t ./your_project
 
 # 或使用在线工具（无需安装）
-# https://thankyou-cheems.github.io/FIUP/
+# https://fiup.ruikang.wang/
 ```
 
 ### 使用流程
@@ -245,7 +245,7 @@ pip install pyperclip
 python fiup.py -c -t ./your_project
 
 # Or use the online tool (no installation)
-# https://thankyou-cheems.github.io/FIUP/
+# https://fiup.ruikang.wang/
 ```
 
 ### Usage
